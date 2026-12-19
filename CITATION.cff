@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: >-
+  If you use this research, dataset, or code in published work, please credit
+  Cinna Davis and cite https://itsdavis.com/ and
+  https://github.com/1337isnot1337/ricky-mccormick-notes.
+  For a specific finding, link to the exact hypothesis report, test suite, or
+  dataset file you used. If author context helps readers, link to Cinna Davis
+  on GitHub (https://github.com/1337isnot1337) and X
+  (https://x.com/1337isnot1337).
+title: "Ricky McCormick 1999 Notes: Forensic, Cryptanalytic, and Psycholinguistic Research Archive"
+type: dataset
+authors:
+  - given-names: Cinna
+    family-names: Davis
+    website: https://itsdavis.com/
+repository-code: https://github.com/1337isnot1337/ricky-mccormick-notes
+license: CC-BY-4.0
+version: "4.6"
+date-released: "2026-12-19"

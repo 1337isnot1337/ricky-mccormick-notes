@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+alt_scans_press/
+.DS_Store
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc

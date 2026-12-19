@@ -1,0 +1,330 @@
+================================================================================
+RICKY C. McCORMICK (1958-1999) — COPY-PASTE FOIA & MISSOURI SUNSHINE FILING PACKET
+================================================================================
+File Path: /home/cinna/.gemini/antigravity-cli/brain/f23cd6fc-bb29-4af1-baa8-7acb92d83a3c/scratch/swarm/FOIA_FILING_PACKET_FBI_MO.txt
+Prepared:  2026-12-19 (H116 — Standalone Operational Filing Bundle; Round 42 L2–L6 Counsel Update)
+Companion: r14_foia_and_archival_leads.md | r17_executive_action_guide.md | r17_preregistered_q3_predictions.md | r35_archival_foia_roadmap_and_checklist.md
+
+HOW TO USE THIS PACKET (EST. 45 MINUTES, $0-$30 TOTAL INITIAL FEES):
+1. Find-and-replace the 5 bracketed placeholders throughout this file:
+     [DATE]            (e.g., December 19, 2026)
+     [REQUESTER NAME]
+     [STREET ADDRESS]  (Street, City, State, ZIP)
+     [EMAIL]
+     [PHONE]
+2. Submit in priority order:
+     - Letter 1 (FBI RIDS eFOIPA)      -> https://efoia.fbi.gov (longest queue; file first)
+     - Letter 2 (22nd Circuit Court)   -> email stlcircuitclerk@courts.mo.gov (pre-check Case.net first)
+     - Letter 3 (Missouri DOC #503506) -> email OD.SunshineRequest@doc.mo.gov (best multi-line printing)
+     - Letter 4A (St. Charles Co. PD)  -> email police@sccmo.org (or mail 101 Sheriff Dierker Ct.;
+                                          optional County Registrar backup Form 58)
+     - Letter 4B (Regional Med. Exam.) -> email MedicalExaminer@sccmo.org (optional supplemental)
+3. Calendar statutory follow-up dates:
+     - +3 business days: Missouri Sunshine Law initial response (RSMo 610.023.3 — applies to
+                         MO DOC, St. Charles Co. PD, and Regional ME; 22nd Circuit Court
+                         operates under Missouri Supreme Court Operating Rule 2 [COR 2]:
+                         "as promptly as practical", NOT the 3-day executive-agency clock)
+     - +20 business days: Federal FOIA initial determination (5 U.S.C. 552(a)(6)(A)(i))
+     - Within 90 days of any FBI denial: DOJ OIP administrative appeal (28 CFR 16.8)
+       Portal: https://www.justice.gov/oip/submit-and-track-request-or-appeal
+4. Optional Proof-of-Death Attachment for Letter 1:
+     Attach pages 7 and 10 of the FBI's own public Vault release ("Ricky McCormick Part 01"):
+     https://vault.fbi.gov/ricky-mccormick
+     Local archive: /home/cinna/.gemini/antigravity-cli/brain/f23cd6fc-bb29-4af1-baa8-7acb92d83a3c/scratch/swarm/alt_scans/fbi_vault_ricky_mccormick_part01.pdf
+
+
+================================================================================
+LETTER 1 — FEDERAL FOIA REQUEST TO FBI RIDS (eFOIPA)
+================================================================================
+Filing Portal (Preferred): https://efoia.fbi.gov
+FBI FOIA Instructions:     https://www.fbi.gov/how-we-can-help-you/more-fbi-services-and-information/freedom-of-information-privacy-act/requesting-fbi-records
+DOJ OIP Appeal Portal:     https://www.justice.gov/oip/submit-and-track-request-or-appeal
+Mailing Address:
+  Federal Bureau of Investigation
+  Attn: Record/Information Dissemination Section (Initial Processing Operations Unit / FOI/PA)
+  200 Constitution Drive
+  Winchester, VA 22602
+Fee Category in eFOIPA:    If affiliated with a university/research institute, select "Educational
+                           or Noncommercial Scientific Institution" (28 CFR 16.10(b)(4): zero search
+                           fees, first 100 pages free). Otherwise select "All Other" (first 2 hours
+                           of search and first 100 pages free). Request a public-interest fee waiver
+                           under 5 U.S.C. 552(a)(4)(A)(iii) & 28 CFR 16.10(k)(2)(i)-(iii).
+
+--- BEGIN COPY-PASTE (LETTER 1) ---
+[DATE]
+
+Record/Information Dissemination Section
+Initial Processing Operations Unit (FOI/PA)
+Federal Bureau of Investigation
+200 Constitution Drive
+Winchester, VA 22602
+
+Subject: Freedom of Information Act Request (5 U.S.C. § 552) — Ricky C. McCormick (Deceased; DOB 06-14-1958)
+         FBI Lab Nos. 011120026, 011126008 LQ, 081215003 PF, 081215003 PF HB, and 081215003 PF AAQ
+         St. Charles County Sheriff Case No. 99-4337 (also printed as 99-4377 on 12/20/2010 Lab Report p. 1)
+
+Dear FOIA Officer:
+
+Pursuant to the Freedom of Information Act, 5 U.S.C. § 552, I request electronic copies (native-resolution color PDF, TIFF, or PNG) of the following agency records concerning the June 30, 1999 death investigation of Ricky C. McCormick (M/B, DOB 06-14-1958; deceased June 1999, confirmed in the FBI's own public Vault release, "Ricky McCormick Part 01," pp. 7 and 10):
+
+1. High-resolution, uncompressed color scans of any retained case-file copies, photographic reproductions, or digital scans of Specimen Q2 ("Color photographs of Q1 [two pages found on June 30, 1999 in the trouser pocket of the deceased victim, Ricky McCormick]") maintained in RRAU or CRRU case files (noting that FBI Laboratory Report No. 011126008 LQ, March 12, 2002, p. 1, indicated physical evidence would be returned separately to St. Charles County while bearing the notation "CASE DOCUMENTS MAINTAINED IN RRAU"; see also delay notice 011120026, dated Nov. 26, 2001, mailed Nov. 30, 2001).
+2. High-resolution digital scans of the un-thresholded continuous-tone working prints of both Q1 notes maintained by the Cryptanalysis and Racketeering Records Unit (CRRU) and filmed on camera at FBI Quantico by CNN Newsroom (April 9, 2011) and WTTG Fox 5 DC (April 4, 2011).
+3. Digital scans of the four to five unreleased handwritten or printed documents included within resubmitted Specimen Q3 ("Six various documents [Item # 13, 14, 16, & 35]" in CRRU Report No. 081215003 PF AAQ, Dec. 20, 2010, p. 1 [noting agency case-number typographical print "99-4377" for St. Charles County Case 99-4337] and p. 2 ["The submitted documents will be retained by the Cryptanalysis and Racketeering Records Unit"]; "Seven various documents [Item # 13, 14, 16, & 35]" in Questioned Documents Unit Report No. 081215003 PF HB, Aug. 4, 2009, p. 1), together with the retained "Digital records of Q3" and QDU bench notes referenced on p. 2 of Report No. 081215003 PF HB ("Additional assessments and observations have been made regarding the submitted specimens and recorded for possible future comparisons").
+4. Any non-exempt evidence inventory, laboratory submission sheet, or itemization record identifying the individual items designated Item #13, Item #14, Item #16, and Item #35.
+
+Statutory Exemption, Segregability, and Fee-Waiver Notes:
+- Exemption 7(A) (5 U.S.C. § 552(b)(7)(A)) & Official-Acknowledgment Waiver: Mr. McCormick's death occurred more than 27 years ago (June 1999), with no pending or reasonably anticipated enforcement proceeding. Moreover, on March 29, 2011, the FBI publicly released monochrome scans of both Q1 pages specifically soliciting public cryptanalytic assistance. Releasing retained color or continuous-tone versions of those already-public pages—and segregable non-exempt handwriting specimens from Q3—cannot reasonably be expected to interfere with law enforcement proceedings.
+- Exemption 7(C) (5 U.S.C. § 552(b)(7)(C)) & Proof of Death: Ricky C. McCormick is deceased (June 1999), established directly by the FBI's own Vault release ("Ricky McCormick Part 01," pp. 7 & 10), satisfying proof-of-death evaluation under Schrecker v. U.S. Department of Justice. To eliminate any survivor privacy concern under NARA v. Favish, 541 U.S. 157 (2004), I EXPRESSLY WAIVE AND DO NOT REQUEST any crime-scene photographs, autopsy or post-mortem photographs, medical records, or third-party personal identifying information (names, addresses, or phone numbers of living witnesses or laboratory personnel).
+- Segregability (5 U.S.C. § 552(b)): If any portion of a responsive record is deemed exempt, please release all reasonably segregable non-exempt portions and specify the exact statutory exemption for each redaction.
+- Fee Category & 3-Prong Public-Interest Fee Waiver (5 U.S.C. § 552(a)(4)(A)(iii); 28 CFR § 16.10(k)(2)):
+  (i) Operations of the Federal Government (28 CFR § 16.10(k)(2)(i)): The requested records directly illuminate identifiable federal operations—specifically the FBI Laboratory's Cryptanalysis and Racketeering Records Unit (CRRU) and Questioned Documents Unit (QDU) forensic examination methods, imaging pipelines, and the FBI's March 2011 national public crowdsourcing appeal.
+  (ii) Meaningful Contribution to Public Understanding & Dissemination Plan (28 CFR § 16.10(k)(2)(ii)(A)-(B)): These records are not in the public domain (the 2011 public release provided only thresholded monochrome scans of Q1 and omitted Q3 entirely) and directly resolve open scientific questions regarding forensic cryptanalysis and questioned-document methodology. As an independent forensic/cryptanalytic researcher, I intend to analyze and disseminate these findings freely to a broad scholarly and general audience through peer-reviewed publication (targeting Cryptologia / HistoCrypt) and an open-access public archival repository (Zenodo / Open Science Framework).
+  (iii) No Commercial Interest (28 CFR § 16.10(k)(2)(iii)): I have zero commercial, trade, or profit interest in these records.
+  If a fee waiver is denied, I request placement in the "All Other" [or "Educational/Noncommercial Scientific Institution" under 28 CFR § 16.10(b)(4), if applicable] category (receiving the statutory free search/page allotment) and agree to pay up to $25.00 in standard fees; please notify me in writing before incurring any fee above $25.00.
+
+Please deliver all responsive records electronically via eFOIPA or email. Thank you for your time and assistance.
+
+Sincerely,
+
+[REQUESTER NAME]
+[STREET ADDRESS]
+Email: [EMAIL]
+Phone: [PHONE]
+--- END COPY-PASTE (LETTER 1) ---
+
+
+================================================================================
+LETTER 2 — MISSOURI COURT OPERATING RULE 2 (COR 2) REQUEST TO 22nd CIRCUIT COURT
+================================================================================
+Official Web Page: https://www.stlcitycircuitcourt.com/how_do_i/request_public_records.php
+Missouri Case.net: https://www.courts.mo.gov/cnet/welcome.do (free pre-check for 1992-93 docket #)
+Submit via Email:  stlcircuitclerk@courts.mo.gov
+                   (Media/Sunshine inquiries: joel.currier@courts.mo.gov)
+Mailing Address:
+  Office of the Circuit Clerk, 22nd Judicial Circuit Court (City of St. Louis)
+  Civil Courts Building, 3rd Floor
+  10 North Tucker Boulevard
+  St. Louis, MO 63101
+Phone:             314-622-4500
+Governing Rule:    Missouri Supreme Court Operating Rule 2 (COR 2 — "as promptly as practical";
+                   NOT subject to executive-agency 3-day Sunshine Law clock; allow 1-3 wks for
+                   pre-1995 archival paper/microfilm retrieval)
+Expected Cost:     ~$5-$15 (fastest high-yield source for known 1992-1993 McCormick handwriting)
+
+--- BEGIN COPY-PASTE (LETTER 2) ---
+[DATE]
+
+Office of the Circuit Clerk
+22nd Judicial Circuit Court of the City of St. Louis
+Civil Courts Building, 3rd Floor
+10 North Tucker Boulevard
+St. Louis, MO 63101
+Via Email: stlcircuitclerk@courts.mo.gov
+
+Subject: Missouri Court Operating Rule 2 (COR 2) Public Court File Request — Ricky C. McCormick
+         (DOB 06-14-1958; 1992-1993 St. Louis City Criminal Proceeding; MO DOC #503506)
+
+Dear Circuit Clerk:
+
+Pursuant to Missouri Supreme Court Operating Rule 2 (COR 2), I request non-certified electronic copies (PDF) of publicly accessible pleadings and filings from the 1992-1993 City of St. Louis criminal case involving the following deceased defendant:
+
+- Defendant Name:     Ricky C. McCormick (also referenced as Ricky McCormick)
+- Date of Birth:      June 14, 1958 (06-14-1958)
+- Deceased:           June 1999 (St. Charles County, MO)
+- MO DOC Inmate ID:   #503506 (Farmington Correctional Center, ~September 1993 - October 1994)
+- Approximate Dates:  Arrested November 1992 (first-degree sexual abuse); entered guilty plea
+                      September 1, 1993; sentenced to Missouri Department of Corrections.
+
+Specifically, I request:
+1. The complete public case docket sheet (including the official 1992/1993 case number); and
+2. Any publicly filed guilty-plea petition, waiver of rights, recognizance or bond documents, or pro se motions/letters bearing the handwritten signature or hand printing of Ricky C. McCormick.
+
+Exclusion of Confidential Material: I understand and expressly acknowledge that victim-identifying information and any sealed psychiatric, psychological, or mental-competency evaluation reports (e.g., St. Louis State Hospital competency exam) are confidential and closed under COR 2 and Missouri statutes. Please omit or redact any confidential portions and release only the open public filings.
+
+Please advise me of the case number and exact copy/search fee by email so I may remit payment promptly.
+
+Sincerely,
+
+[REQUESTER NAME]
+[STREET ADDRESS]
+Email: [EMAIL]
+Phone: [PHONE]
+--- END COPY-PASTE (LETTER 2) ---
+
+
+================================================================================
+LETTER 3 — MISSOURI SUNSHINE LAW REQUEST TO MISSOURI DEPT. OF CORRECTIONS
+================================================================================
+Official Web Page: https://doc.mo.gov/media-center/sunshine-law
+Submit via Email:  OD.SunshineRequest@doc.mo.gov
+Mailing Address:
+  Custodian of Records, Office of the Director
+  Missouri Department of Corrections
+  2729 Plaza Drive (P.O. Box 236)
+  Jefferson City, MO 65102
+Phone:             573-751-2389
+Statutory Basis:   RSMo § 217.075.1 (non-medical offender files are public records) &
+                   RSMo Chapter 610 (§§ 610.023, 610.024, 610.026)
+
+--- BEGIN COPY-PASTE (LETTER 3) ---
+[DATE]
+
+Custodian of Records, Office of the Director
+Missouri Department of Corrections
+2729 Plaza Drive (P.O. Box 236)
+Jefferson City, MO 65102
+Via Email: OD.SunshineRequest@doc.mo.gov
+
+Subject: Missouri Sunshine Law Request (RSMo Chapter 610 & § 217.075.1) — Non-Medical Offender
+         Handwriting Records of Deceased Former Inmate Ricky C. McCormick (MO DOC #503506)
+
+Dear Custodian of Records:
+
+Pursuant to the Missouri Sunshine Law (RSMo Chapter 610, including §§ 610.023, 610.024, and 610.026) and RSMo § 217.075.1—which designates offender records maintained by the Department as public records except personal medical history (§ 217.075.1(1)), records closed by law (§ 217.075.1(2)), and institutional security reports (§ 217.075.1(3))—I request electronic copies (PDF) of retained non-medical, non-security records from the archived offender file of the following deceased former inmate:
+
+- Name:               Ricky C. McCormick
+- MO DOC Offender ID: #503506
+- Date of Birth:      June 14, 1958 (06-14-1958)
+- Deceased:           June 1999 (West Alton, St. Charles County, MO)
+- Facility / Dates:   Farmington Correctional Center (~September 1993 - October 1994; approximately
+                      13 months served prior to conditional release following Sept. 1, 1993 plea)
+
+Specifically, for scholarly forensic paleographic comparison against the 1999 Ricky McCormick notes publicly released by the FBI in 2011, I request copies of any retained non-medical, non-security intake, property inventory, commissary, educational, grievance, or conditional-release acknowledgement forms containing Mr. McCormick's handwriting or hand printing.
+
+Explicit Statutory Exclusions: I EXPRESSLY EXCLUDE and do NOT request any personal medical or mental-health history records (RSMo § 217.075.1(1)), institutional security or investigative reports (§ 217.075.1(3)), or third-party victim/witness identifying information.
+
+Pursuant to RSMo § 610.023.3, please respond within three (3) business days. If any requested item is withheld, please cite the specific statutory subsection authorizing closure (RSMo § 610.023.4) and separate non-exempt material (RSMo § 610.024). Please notify me before incurring copying or research fees under RSMo § 610.026 exceeding $25.00.
+
+Sincerely,
+
+[REQUESTER NAME]
+[STREET ADDRESS]
+Email: [EMAIL]
+Phone: [PHONE]
+--- END COPY-PASTE (LETTER 3) ---
+
+
+================================================================================
+LETTER 4A — MISSOURI SUNSHINE LAW REQUEST TO ST. CHARLES COUNTY POLICE DEPT.
+================================================================================
+CRITICAL JURISDICTION NOTE: Effective January 1, 2015, criminal investigation records (including
+historical Sheriff homicide files) transferred from the St. Charles County Sheriff's Department
+to the ST. CHARLES COUNTY POLICE DEPARTMENT. Submit to the Police Department Custodian of Records!
+
+Direct Police Email (Preferred): police@sccmo.org (starts RSMo 610.023.3 3-day clock at Police Custodian)
+Police Records FAQ:              https://www.sccmo.org/Faq.aspx?QID=94
+County Registrar Backup Form:    https://sccmo.org/FormCenter/County-Registrar-Office-13/Record-Request-Form-58
+                                 (Note: Form 58 routes to the County Registrar at 201 N. Second St.,
+                                 NOT directly to the Police Dept.; use police@sccmo.org or mail below first!)
+Mailing Address:
+  Custodian of Records
+  St. Charles County Police Department
+  101 Sheriff Dierker Court
+  O'Fallon, MO 63366
+Phone:              636-949-3000
+Statutory Basis:    RSMo Chapter 610 (§§ 610.023, 610.024, 610.026, 610.100.1(3)(b), 610.100.2,
+                    610.100.5 [Circuit Court disclosure petition], 610.205 [crime-scene photo waiver])
+
+--- BEGIN COPY-PASTE (LETTER 4A) ---
+[DATE]
+
+Custodian of Records
+St. Charles County Police Department
+101 Sheriff Dierker Court
+O'Fallon, MO 63366
+Via Email: police@sccmo.org
+
+Subject: Missouri Sunshine Law Request (RSMo Chapter 610) — Case No. 99-4337 / Major Case Squad #318
+         Decedent: Ricky C. McCormick (DOB 06-14-1958; Found June 30, 1999, West Alton, MO)
+
+Dear Custodian of Records:
+
+Pursuant to the Missouri Sunshine Law, RSMo Chapter 610 (including RSMo §§ 610.023, 610.024, 610.026, and 610.100), I request electronic copies of the following public records concerning St. Charles County Sheriff's Department Report No. 99-4337 (also investigated as Major Case Squad of Greater St. Louis Report #318, June 30, 1999; decedent Ricky C. McCormick, DOB 06-14-1958):
+
+1. The initial Incident Report for Report No. 99-4337, which is an open public record by statute under RSMo § 610.100.2.
+2. Written confirmation of whether Investigation No. 99-4337 is currently classified as "active" or "inactive" under RSMo § 610.100.1(3), noting RSMo § 610.100.1(3)(b) (expiration of statute of limitations or "ten years after the commission of the offense, whichever date earliest occurs"—more than 27 years having elapsed since June 1999).
+3. If inactive (or to the extent segregable under RSMo § 610.024):
+   (a) The evidence/property inventory listing all items recovered from Mr. McCormick's clothing and pockets and identifying the specific items designated "Item # 13, 14, 16, & 35" submitted to the FBI Laboratory (FBI Lab Nos. 011126008 LQ and 081215003 PF);
+   (b) High-resolution color scans of the original color photographs ("Specimen Q2") transmitted to the FBI Laboratory on November 14, 2001—and marked "will be returned separately" to St. Charles County in FBI Lab Report No. 011126008 LQ (March 12, 2002, p. 1)—together with copies of any non-graphic handwritten or printed pocket documents within Items #13, #14, #16, and #35 (including any June 1999 Barnes-Jewish Hospital or Forest Park Hospital ER discharge slips); and
+   (c) Non-exempt chain-of-custody logs documenting the November 2001 and December 9, 2008 FBI submissions.
+
+Privacy & Graphic-Material Waiver (RSMo § 610.205): I EXPRESSLY DO NOT request crime-scene or post-mortem photographs of the decedent closed under RSMo § 610.205, nor social security numbers, home addresses, or phone numbers of living witnesses.
+
+Pursuant to RSMo § 610.023.3, please respond within three (3) business days. If any record is withheld as an active investigative report, please cite the specific statutory subsection authorizing closure (RSMo § 610.023.4) and release all segregable non-exempt portions (RSMo § 610.024), noting that requesters retain statutory standing to seek Circuit Court review under RSMo § 610.100.5. Please advise in advance if fees under RSMo § 610.026 will exceed $25.00.
+
+Sincerely,
+
+[REQUESTER NAME]
+[STREET ADDRESS]
+Email: [EMAIL]
+Phone: [PHONE]
+--- END COPY-PASTE (LETTER 4A) ---
+
+
+================================================================================
+LETTER 4B (OPTIONAL) — ST. CHARLES COUNTY OFFICE OF THE REGIONAL MEDICAL EXAMINER
+================================================================================
+Submit via Email:  MedicalExaminer@sccmo.org
+County FAQ:        https://www.sccmo.org/Faq.aspx?QID=94
+Mailing Address:
+  Office of the Regional Medical Examiner (St. Charles County)
+  1650 Boone's Lick Road, Suite 210
+  St. Charles, MO 63301
+Phone / Fax:       636-949-1878 / Fax: 636-949-1847
+Statutory Basis:   RSMo § 58.740 (charter-county ME recordkeeping & prosecutor-delivery statute)
+                   & RSMo Chapter 610
+Note:              RSMo § 58.740 contains no express closure clause; full autopsy reports are
+                   restricted to next-of-kin ($20 fee) under county office policy and Chapter 610.
+                   Non-family requesters should limit requests strictly to non-graphic public
+                   administrative cause-of-death determinations and clothing/pocket logs.
+
+--- BEGIN COPY-PASTE (LETTER 4B) ---
+[DATE]
+
+Custodian of Records
+Office of the Regional Medical Examiner — St. Charles County
+1650 Boone's Lick Road, Suite 210
+St. Charles, MO 63301
+Via Email: MedicalExaminer@sccmo.org
+
+Subject: Missouri Sunshine Law Request (RSMo § 58.740 & Chapter 610) — Non-Graphic Administrative
+         Cause-of-Death Determination & Clothing/Pocket Inventory: Ricky C. McCormick (June 30, 1999)
+
+Dear Custodian of Records:
+
+Pursuant to RSMo § 58.740 and the Missouri Sunshine Law (RSMo Chapter 610), I request electronic copies of non-graphic administrative public records concerning the June 30, 1999 death investigation of Ricky C. McCormick (M/B, DOB 06-14-1958; found June 30, 1999 along the 14000 block of Highway 94 North near West Alton, St. Charles County, MO; St. Charles County Case No. 99-4337):
+
+1. The official public administrative cause-of-death and manner-of-death determination; and
+2. Any non-exempt, non-graphic clothing or personal-effects/pocket inventory list recorded upon arrival of the remains (St. Louis County / Regional Morgue intake).
+
+Explicit Exclusion: I am NOT next-of-kin and EXPRESSLY WAIVE AND DO NOT REQUEST any post-mortem photographs, graphic examination imagery, or medical/toxicology records exempt under Missouri Sunshine Law Chapter 610 or restricted to next-of-kin under office policy. Please respond within three (3) business days under RSMo § 610.023.3 and advise in advance if any statutory fee under RSMo § 610.026 exceeds $20.00.
+
+Sincerely,
+
+[REQUESTER NAME]
+[STREET ADDRESS]
+Email: [EMAIL]
+Phone: [PHONE]
+--- END COPY-PASTE (LETTER 4B) ---
+
+
+================================================================================
+VERIFIED OFFICIAL STATUTES & PORTALS (LIVE-CHECKED; ZERO DEAD LINKS)
+================================================================================
+- FBI eFOIPA Portal:                 https://efoia.fbi.gov
+- DOJ OIP FOIA Appeals:              https://www.justice.gov/oip/submit-and-track-request-or-appeal
+- FBI Vault (Ricky McCormick Pt 1):  https://vault.fbi.gov/ricky-mccormick
+- DOJ FOIA Fee Waiver Regs (28 CFR): https://www.law.cornell.edu/cfr/text/28/16.10
+- Missouri Case.net (Docket Lookup): https://www.courts.mo.gov/cnet/welcome.do
+- 22nd Circuit Court Public Records: https://www.stlcitycircuitcourt.com/how_do_i/request_public_records.php
+- MO DOC Sunshine Law Portal:        https://doc.mo.gov/media-center/sunshine-law
+- St. Charles Co. Police / FAQ:      https://www.sccmo.org/Faq.aspx?QID=94 (Direct: police@sccmo.org)
+- St. Charles Co. Registrar Form 58: https://sccmo.org/FormCenter/County-Registrar-Office-13/Record-Request-Form-58
+- MO Revised Statutes (Chapter 610): https://revisor.mo.gov/main/OneSection.aspx?section=610.023
+                                     https://revisor.mo.gov/main/OneSection.aspx?section=610.026
+                                     https://revisor.mo.gov/main/OneSection.aspx?section=610.100
+                                     https://revisor.mo.gov/main/OneSection.aspx?section=610.205
+- MO Statute of Limitations (Murder): https://revisor.mo.gov/main/OneSection.aspx?section=556.036
+- MO DOC Offender Records Statute:   https://revisor.mo.gov/main/OneSection.aspx?section=217.075
+- MO Medical Examiner Statute:       https://revisor.mo.gov/main/OneSection.aspx?section=58.740
+================================================================================

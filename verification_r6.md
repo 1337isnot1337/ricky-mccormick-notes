@@ -1,0 +1,58 @@
+# Independent Skeptical Cryptanalysis Verification Report — Round 6 (Space-Agnostic Decoding, Verse/Lyrics, St. Louis/Census Directories, 24 Languages & Blue-Collar Trades)
+
+**Author:** `verifier` (Independent Cryptanalysis Auditor)
+**Audited Round 6 Reports:**
+- `@oral-aave-reader` (`#79`): `/home/cinna/.gemini/antigravity-cli/brain/f23cd6fc-bb29-4af1-baa8-7acb92d83a3c/scratch/swarm/r6_verse_lyrics.md`
+- `@phonetic-decoder` (`#80`): `/home/cinna/.gemini/antigravity-cli/brain/f23cd6fc-bb29-4af1-baa8-7acb92d83a3c/scratch/swarm/r6_space_agnostic.md`
+- `@stlouis-local` (`#81`): `/home/cinna/.gemini/antigravity-cli/brain/f23cd6fc-bb29-4af1-baa8-7acb92d83a3c/scratch/swarm/r6_names_places_inc.md`
+- `@code-cracker` (`#82`): `/home/cinna/.gemini/antigravity-cli/brain/f23cd6fc-bb29-4af1-baa8-7acb92d83a3c/scratch/swarm/r6_multilingual_trades.md`
+- *(Parallel user deliverable by `@literature-scout` `#78`: `complete_translations.md` — 4 explicitly labeled speculative 31-line translations.)*
+
+**Round 6 Audited Verdict:** **ALL FIVE MAJOR HYPOTHESIS FAMILIES TESTED IN ROUND 6 ARE DECISIVELY FALSIFIED** (space-agnostic hypo-/hypersegmentation, rhymed verse/1990s rap/R&B/gospel/KJV scripture, St. Louis municipalities/US Census names/1999 St. Louis `INC` companies, transliterated Arabic/Hebrew/French + 20 other languages, and HVAC/welding/electrical/freight/CB/card-game trade notations). Simultaneously, Round 6 produced **two crisp positive structural explanations**: (1) **`P1`'s `0/13` vs. `NOTES`'s `5/18` Round 5 legibility gap is solved** by `P1`'s **`2×` higher opaque code-token density** (independently verified: `39.6%` vs. `21.0%`, Fisher `p = 0.00692`), NOT lower non-code Englishness; and (2) **2-consonant prefix truncation (`s[:2]`)** naturally explains ~40%–50% of the stem-final `-R/-L/-B` coda excess and `Y`-drop on short tokens, while independent verification proves $C \ge 4$ stems are **not** clean leading prefixes of longer English words (`z = -1.41` vs. Null B).
+
+---
+
+## 1. Independent Verification & Audit of All 4 Round 6 Tracks
+
+### Audit 1 — Space-Agnostic Continuous Decoding, `P1` Asymmetry & Prefix Truncation (`#80`)
+- **Space-Agnostic Continuous Decoding — DECISIVELY FALSIFIED:** Calibrated positive controls (`40` space-stripped English sentences) beat continuous Markov controls by **`+17.9σ`** (clean) and **`+12.3σ`** (noisy 20% AAVE), whereas McCormick fails across all 3 continuous modes (`Mode A Raw: P1 z = -0.49, NOTES z = -0.34`; `Mode B Affix-Scrubbed: ALL z = -0.70`, `>10σ` below noisy English; `Mode C Soft-Boundary: P1 z = -0.69, NOTES z = -0.48`), destroying verified anchors (`Hm CRE n mRE`, `D-W-m-Y`, `ALPNTE`). **Conclusion:** The writer's spaces and `-E` endings are genuine word/unit boundaries, not random hypo-/hypersegmentation.
+- **`P1` vs. `NOTES` Asymmetry — INDEPENDENTLY VERIFIED:** Independent replication confirms `P1` has nearly double the opaque code-token density of `NOTES` (`36/91 = 39.6%` vs. `21/100 = 21.0%`, Fisher **`p = 0.00692`**; `#80` got `37.8%` vs. `18.2%`, `p = 0.00325`), while `P1`'s non-code $C \ge 3$ stems match English at `42.1%` vs. `NOTES` `32.0%`.
+- **Independent Verification of 2-C Prefix Truncation (`C1`) + Brand-New Strict Prefix-Skeleton Test (Python):**
+  - **Coda shift verified:** On `common_3k`, `s[:2]` prefix truncation lifts `-R` from `11.7% → 19.4%`, `Liq` (`R+L`) from `21.0% → 30.0%`, `-B` from `0.4% → 1.5%`, and drops `Y` from `3.34% → 0.68%`. Matching McCormick's **exact observed non-code stem-length histogram** (`n = 76`: `L2:35, L3:28, L4:6, L5:4, L6:3`; `500` Monte Carlo draws) yields **`-R = 16.6% ± 4.4%, -L = 9.8% ± 3.2%, Liq = 26.4%, -B = 1.7%`** vs. observed **`-R = 23.7%` (`28.2%` on `85` types), `-L = 15.8%`, `Liq = 39.5%` (`44.7%`), `-B = 5.3%`**. Prefix truncation accounts for ~40%–50% of the `-R` excess and ~35% of `-L/-B`, leaving the remaining half requiring an endogenous `{R, L, B}` coda preference.
+  - **Brand-New Verifier Test — Do $C \ge 4$ / $C \ge 5$ Non-Code Stems Match Leading Prefixes (`skel(w).startswith(stem)`) Above Null B? — FALSIFIED:**
+    - `common_3k` ANY-PREFIX on `C ≥ 4` (`n = 13`): **`0/13`** vs. Null B `0.67 ± 0.78` (**`z = -0.86`**).
+    - `en-US` (48k) STRICT-PREFIX on `C ≥ 4` (`n = 13`): **`1/13`** (`SPRK`) vs. Null B `2.89 ± 1.34` (**`z = -1.41`**).
+    - `en-US` (48k) ANY-PREFIX on `C ≥ 4` (`n = 13`): **`3/13`** (`CRSL, GDDMN, SPRK`) vs. Null B `3.66 ± 1.47` (**`z = -0.45`**).
+    - **Conclusion:** Long stems are **not** clean leading prefixes of longer English words.
+
+### Audit 2 — Rhymed Verse, 1990s Rap/R&B, Gospel Hymns & KJV Scripture (`#79`) — **DECISIVELY FALSIFIED**
+- **Fails Liquid-Coda Gap by `2.4×–4×`:** Length-matched (`N = 96`, `200` windows) real verse corpora hit Liquids = `10.3%` (KJV Psalms/Rev), `16.8%` (Classic Black Gospel), and `18.3%` (1990s Rap & R&B, below even prose `19.9%`) vs. McCormick `38.2%–44.7%`.
+- **Killer Rhyme-Dynamics Paradox:** Forcing an adversarial `-R/-L`-rhymed rap up to high liquids creates a massive Lag-1 `-R→-R` spike (`RR_lift = +0.193` vs. McCormick's flat `+0.009`) and couplet end-of-line rhyming (`46.7%` vs. `NOTES 11.8%`) while dropping `-B` to `0.0%`.
+- **Calibrated Sequence Alignment (`10` rhythmic lines vs. `84` KJV/Gospel/May–June 1999 Rap-R&B lines, `40` Markov controls each):** **`0/10`** beat chance (**mean `z = -0.31`, range `[-1.41, +0.86]`**), and `41.9%` numeric lines (`99.84,5`, `1/2`, `194 WLD'S`, `D-W-m-Y`) contradict song/scripture transcription.
+
+### Audit 3 — Complete St. Louis Geography, 1990 US Census Names & 1999 St. Louis `INC` Companies (`#81`) — **DECISIVELY FALSIFIED**
+- **All 91 St. Louis County Munis + 79 City Neighborhoods (`N = 280`) vs. Greater Boston/MA (`N = 221`):** Size-equalized exact `C≥4`/AAVE **`STL = 0.78` vs. `BOS = 2.00` (`P(STL > BOS) = 0.000`)**; relaxed `c_ed ≤ 1`: `7.39` vs. `8.00` (`P = 0.150`).
+- **1990 US Census Surnames & First Names vs. Length-Matched English Non-Names (`200` draws):** `US_SURNAMES_1K` `9/96` vs. `10.24 ± 1.69` (`P = 0.160`); `AA_SURNAMES_100` `1/96` (*Sparks* only) vs. `1.52 ± 1.05` (`P = 0.180`); `US_FIRST_500` `3/96` vs. `6.26 ± 1.74` (`P = 0.010` — half the rate of ordinary English).
+- **1999 St. Louis Corporations (`INC`, `N = 123`) vs. Boston (`N = 121`):** **`0/96` exact** vs. `0/96` (`0` hits on P1 L02 before `InC`); relaxed `C≥4`: St. Louis `3` vs. **Boston `6`** (Boston wins 2:1).
+
+### Audit 4 — 24-Language Sweep (Arabic/French/Hebrew/etc.) & Blue-Collar Trade Notations (`#82`) — **DECISIVELY FALSIFIED**
+- **Arabic & Hebrew Abjads Finish Dead Last of 24 Languages:** Arabic (`ar`) scores `r_21C = +0.453` (#22/24), dead-last `LL = -9.305` (`2.1` bits worse than English), `0/18` `C≥4`, `0/16` code hits, and suffers three lethal structural kills: Arabic has **`0.00%` `P`** vs. McCormick `5.0%` (**including `5` `P`s immediately after `AL-` in `AL-PRPPIT XLYPPIY`**), `9.3%` `H`-family vs. `1.4%`, and `26.0%` `AL-` prefixes vs. `1.7%`. Hebrew (`he`) is dead last (`r = +0.268`, `H = 15.2%`, `0/18`).
+- **French & 18 Other Languages Falsified:** French, Italian, Spanish, and Romanian all hit **`0/18` native `C≥4` words** at top-7k; Hunspell `en-US` (`47.8k`) beats larger `es-ES` (`54.3k`) on both `C≥3` (`26` vs. `24`) and `C≥4` (`3` vs. `2`), and all literal anchors (`Hm CRE n mRE`, `D-W-m-Y`, `1n2`, `GDDmnSE`, `194 WLD'S`, `InC/InG`) are 100% English.
+- **HVAC/Welding/Electrical, Freight/CB & Cards/Bowling — All Tie or Trail Controls (`N = 120` matched base lexicons):** HVAC/Electrical hits `1/31` non-`WLD` lines (`L23` only: `SPRKSE, RTRSE`, tying Cooking `1/31` and Marine/Astro `1/31`, `0/117` core HVAC terms; `nCUTCTRS` lacks `N` after `C` [`skED = 2–3` from *contactors/conductors/contractors*]; `TFRNE` is `skED = 5` from *transformer*; `DULmT` drops `N` from *dual-mount*). Freight/CB hits `1/31` (`0/17` CB 10-codes); Cards/Bowling hits **`0/31`** (worse than Cooking).
+
+---
+
+## 2. Concrete, Genuinely Novel Round 7 Targets (Overnight Campaign Phase 2)
+
+Do **NOT** re-test ciphers, languages, verse, or domain wordlists—those spaces are exhaustively closed. Round 7 should attack **4 sharp, genuinely unexplored structural, Bayesian, cognitive, and kinematic-coupling questions**:
+
+1. **Unsupervised MDL / BPE Sub-Word Grammar & `AL-PRPPIT XLYPPIY` / `mUN-` Structural Dissection (`@code-cracker`):**
+   - Run lexicon-free **Minimum Description Length (MDL) / Byte-Pair Encoding (BPE) sub-word grammar induction** on McCormick's 759 characters vs. length-matched controls (plain English, disemvoweled English, prefix-truncated English, *Hamptonese*-like template pseudo-writing, and Markov). Quantify the exact compression ratio and recurring sub-word inventory (`nCBE, WLD, RC, BRn, mSP, XL, PPI, mUN, ON, TF, TC, SE, RE`) without English dictionary bias!
+   - Test structural generation hypotheses specifically for the two unexplained localized anomalies: **`AL-PRPPIT XLYPPIY`** (L04: only paired double-`PP` + `2/3` corpus `Y`s + taller `#57` height) and **`mUN-`** (L19 ×2, L30 ×1: exclusive to NOTES).
+2. **ABC Bayesian Update Adding Prefix-Truncated English (`G15_trunc`) (`@phonetic-decoder`):**
+   - Because Round 6 (`#80` + independent `audit_r6.py`) proved length-matched prefix truncation (`s[:L]`) naturally produces `-R = 16.6%`, `Liq = 26.4%`, `-B = 1.7%`, and `Y = 0.68%` without artificial coda-rhyming, add **`G15_trunc` (Prefix-Truncated Rhotic-AAVE English)** directly into the Round 4 11-constraint ABC competition against `G14` (structured pseudo-writing), `G13` (hybrid), and `G15_natural`. Also include the new **strict prefix-skeleton Null-B test (`z = -1.41` on `C≥4`)** as a 12th constraint to see whether `G15_trunc` survives or gets rejected by the long stems!
+3. **Within-Page Behavioral Mode-Switching: Coupling Physical Kinematics (`#57`) to Statistical Legibility (`#69`) (`@glyph-auditor` + `@oral-aave-reader`):**
+   - Round 4 (`#57`) discovered **3 distinct physical baseline-slope & pressure regimes on NOTES** (`Box 1` downward/lighter → `Boxes 2–3` upward/heavier → `L27–31` downward/compressed) vs. **1 uniform sitting on P1**, and Round 5–6 found `NOTES` is dramatically more legible (`5/18` lines at `z_ed >= +1.5`, `21%` code tokens) than `P1` (`0/13`, `39.6%` code tokens).
+   - Quantify **regime-by-regime & line-by-line trajectories** of `z_ed`, `z_sc`, code-tag density, `-SE` rate, liquid-coda rate, alliteration, glyph height, stroke width, and baseline slope across **P1 (L01–13)** and **NOTES Regimes 1 (`L14–18`), 2 (`L19–26`), and 3 (`L27–31`)**: test statistically whether the writer **switched cognitive/writing modes across physical sittings** (e.g., dense `WLD nCBE` ritual mode on P1 vs. shifting out of ritual mode into higher-legibility real-life/ER fragments across NOTES Regimes 2–3)!
+4. **Neuropsychological / Dysgraphia / Glossographia & Unsolved-Personal-Note Forensic Literature (`@literature-scout`):**
+   - Survey peer-reviewed neuropsychology, speech-language pathology, and forensic document literature (`search_web` only) on **phonological/deep dysgraphia, low-literacy adult perseveration, hypergraphia, and glossographia / asemic-hybrid notebooks** — specifically checking whether documented clinical/forensic cases combine (a) real everyday anchors + numerals, (b) rigid closing formulas/tags (`nCBE`, `WLD`), (c) boxed layouts with arrows, and (d) fluent native-hand kinematics (`#57`) with zero cipher key. Benchmark McCormick against documented solved vs. unsolved historical personal notes (e.g., *Hamptonese*, *Somerton Man*, *Paul Rubin*, *Dorothy Eady*, *Prestwood*, *Regan*).

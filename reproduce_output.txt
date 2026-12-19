@@ -1,0 +1,570 @@
+RICKY McCORMICK NOTES — SELF-CONTAINED REPRODUCIBLE VERIFICATION SUITE v4.6 (H01-H180)
+Consensus corpus: 31 lines (P1 L01-13, NOTES L14-31) | Zero external network
+Loaded local dictionaries: common_3k=2,943, en-US.dic=38,406
+
+==============================================================================
+SUITE 01: BASIC CORPUS & INDEX OF COINCIDENCE (IC)
+==============================================================================
+  Lines:             31 (P1: 13, NOTES: 18)
+  Alpha chars:       759 (P1: 366, NOTES: 393)  [ref: 759; 760 if 2UNE->ZUNE]
+  Unique letters:    23 / 26  | Absent: J,Q,Z  [ref: 23; J,Q,Z absent]
+  Index of Coinc.:   IC = 0.0888  [ref: 0.0888; disemvoweled Eng ~0.0868]
+  P1 vs NOTES cos:   0.9582  [ref: 0.958]
+  Raw H frequency:   4/759 = 0.53%  [ref: 0.53%]
+  Token-final E:     121/134 = 90.3% of all E's are token-final
+
+==============================================================================
+SUITE 02: PALEOGRAPHIC n vs. N CASE SPLIT & LABIAL n- CLITIC IMPOSSIBILITY (H32)
+==============================================================================
+  All n/N (excl. final -E as V):  V-adj 19N/ 6n | Cons/clitic  8N/58n | Fisher p = 1.08e-08  [ref: 3.67e-10]
+  All n/N (incl. final -E as V):  V-adj 21N/ 9n | Cons/clitic  6N/55n | Fisher p = 8.49e-09  [ref: 9.18e-10]
+  Excl. nCBE/RCBRn(S)E/nCBRTSE:   V-adj 19N/ 6n | Cons/clitic  8N/32n | Fisher p = 1.89e-05  [ref: 2.61e-06]
+  Non-code pre-C n- types:        7/19 (36.8%) before M/P/B: ['NBSE', 'NMBSE', 'NMN', 'NMRE', 'NPBSE', 'NPINSE', 'NPRSE']
+  English [V]N+C labial rate:     0.00% (common_3k, n=128) | vs 1.3% en-US binom p = 2.76e-09 [ref: 2.02e-8]
+
+==============================================================================
+SUITE 03: STATIONARY STEM-FINAL {R, L, B} CODA EXCESS vs. common_3k (H34)
+==============================================================================
+  Non-code -E/-SE stems: 90 tokens, 81 unique types  [ref: ~95 tok, ~85 types]
+  Stem-final -R:  types 22/81 ( 27.2%) vs Eng 11.9% (p=1.81e-04) | toks 27/90 ( 30.0%, 1s p=3.68e-06)
+  Stem-final -L:  types 15/81 ( 18.5%) vs Eng  9.3% (p=1.09e-02) | toks 15/90 ( 16.7%, 1s p=1.93e-02)
+  Stem-final -B:  types  4/81 (  4.9%) vs Eng  0.4% (p=3.87e-04) | toks  5/90 (  5.6%, 1s p=4.10e-05)
+  Combined liquids {R,L}: 37/81 (45.7%) vs Eng 21.2% (1s p=7.91e-07) [ref: 44.7%, 1.0e-6]
+  Non-final R control:    20/155 (12.90%) vs Eng 12.94% (2s p=1.0000) [ref: 11.8%, p=0.726]
+
+==============================================================================
+SUITE 04: LOW-LITERACY K-FOR-C, Y=0, SIBILANT AVOIDANCE & L=2..3 LLR (H35/H52)
+==============================================================================
+  Non-code K/(K+C) types:  9/22 (40.9%) vs prose 10.5% (p=0.00021), c3k 13.7% (p=0.00156) [ref: 42.9%, 0.0001]
+  Non-code Y count:        0/370 cons (P(Y=0)=0.00000 at Eng Y=3.38%) | All 3 Y's in bare tags (XLYPPIY, D-W-m-Y)
+  S immediately before -SE: 0/65 (Eng c3k final-S=5.9%, P(0)=0.01968) [ref: 0/51, p=0.0015]
+  L=2..3 non-{R,L,B} endings (common_3k, n=41): r_fin=+0.892 vs r_med=+0.715 | LLR(fin-med)=+8.40 nats (4,443:1)
+  L=2..3 non-{R,L,B} endings (en-US.dic, n=41): r_fin=+0.898 vs r_med=+0.759 | LLR(fin-med)=+4.11 nats (61:1)
+
+==============================================================================
+SUITE 05: BOUNDARY-LOCKED nCBE, WLD -> nCBE & 0 CROSS-PAGE C>=3 OVERLAP
+==============================================================================
+  nCBE (+nCBEXL) boundary lock: 16/18 locked (13 hard + 3 pre-tag; 2 internal [L04,L06]) [ref: 16/18]
+  Exact adjacent WLD -> nCBE:   8/13 (base 9.6%, binom p = 6.07e-06) [ref: 5.6e-6]
+  Cross-page C>=3 non-code stems: P1=20, NOTES=25, Overlap=0 []  [ref: 0]
+
+==============================================================================
+SUITE 06: TWO-STATE AUTOMATON (MODE A vs MODE B), BRIDGE LAW & BLIND HMM (H38/H49/H50)
+==============================================================================
+  A-B-A Mode Switch (Overall):      Mode A 18/23 (78.3%) vs Mode B 0/8 (0.0%) | Fisher p = 0.000163
+  A-B-A Mode Switch (Within NOTES): R1+R3  7/10 (70.0%) vs R2     0/8 (0.0%) | Fisher p = 0.00402
+  Cross-Mode Bridge Law:            CORE_OP 0/39 (0.0%) in B vs -SE anchors 6/15 (40.0%) in B | Fisher p = 0.00019
+  6-Class KT-MDL (Mode vs Page):    +8.15b comb (BF=283x) / +12.00b phys (BF=4,108x) | 4-Class phys: +13.30b (BF=10,115x)
+  P1 vs NOTES-Mode-A Homogeneity:   CORE_OP 27.8% vs 26.4% | 6-cls LRT p=0.3899 | 4-cls LRT p=0.4028
+  Blind 2-State HMM vs Physical R2: Acc=90.3% (28/31), kappa=0.757, Fisher p=1.02e-04 | P(B) L26->L27: 0.996 -> 0.000
+
+==============================================================================
+SUITE 07: LEXICON-FREE GREEDY BPE+MDL GRAMMAR INDUCTION (ZERO DICTIONARY)
+==============================================================================
+  Alnum chars:     795 | Raw KT: 3350.60b -> Best BPE-MDL: 3003.10b (save 10.4%, 3.777 b/ch)
+  Optimal merges:  k* = 21  | Induced: SE, CB, RSE, NCB, NCBE, LD, NSE, WLD, RE, NE, TE, XL, LSE, TSE, RCB, RCBR, PRSE, KSE, LE, BSE, RCBRNSE
+  Flagship anchors auto-induced: 10/10 (SE, CB, RSE, NCBE, WLD, XL, LSE, PRSE, BSE, RCBRNSE)
+
+==============================================================================
+SUITE 08: SITTING-3 (L27-L31) H53a NON-STEM FORMAT-TOKEN BURST
+==============================================================================
+  Format tokens found:        [('L28', ['1n2']), ('L30', ['1/2']), ('L31', ['D-W-m-Y'])]
+  Line-level concentration:   Sit3 3/5 vs Rest 0/26 | Fisher p = 0.00222 (4-sit Bonf p = 0.00890)
+  Token-level concentration:  Sit3 3/29 (10.3%) vs Rest 0/142 | Fisher p = 0.00446
+  Within-page 5-line windows: unique #1/23 (p_LE = 0.0435)
+
+==============================================================================
+SUITE 09: PHYSICAL L26 | L27 HEIGHT VALLEY DIRECT SCAN CHECK (H47)
+==============================================================================
+  Source scan: fbi_2011_raw_notes_1224x1584.jpg
+  L26: n=32 clean glyphs | median H = 24.0 px | mean = 23.1 px | IQR = [21.0, 27.0]
+  L27: n=25 clean glyphs | median H = 13.0 px | mean = 13.0 px | IQR = [11.0, 14.0]
+  L28: n=25 clean glyphs | median H = 20.0 px | mean = 19.2 px | IQR = [18.0, 21.0]
+  L29: n=27 clean glyphs | median H = 18.0 px | mean = 17.4 px | IQR = [15.0, 20.5]
+  Valley significance: L27 < L26 MW p = 1.37e-07 | L27 < L28 p = 1.10e-05 | L27 < L29 p = 2.50e-04
+
+==============================================================================
+SUITE 10: H54 LEVANTINE-ARABIC-ACCENTED DICTATION REFUTATION
+==============================================================================
+  Non-code non-final B/(B+P): 1/20 (5.0%) vs Eng 32.5% (1s depletion p=0.0041) [opposite of P->B!]
+  Non-code all-pos   B/(B+P): 6/26 (23.1%) | Non-code stem-final B accounts for 5/6 (83%) of non-code B
+  19-target B->X swap (n=5): B->P=+0.668 (rank #6/19; beaten by T(+1.07),N(+1.01),D(+0.96)) | B->V=+0.171 (rank #12/19)
+  19-target F->X swap (n=5): F->V=-0.045 (rank #10/19; top=T(+0.49),P(+0.29),H(+0.29))
+
+==============================================================================
+SUITE 11: H55 BIGRAM-PRESERVATION CLOSURE OF delta=0.44 RED-TEAM BREACH
+==============================================================================
+  Observed intra-stem BigramLL:     -5.127 nats/bg (n=179 bigrams)
+  G14_wordshaped (200 sims):        -5.123 ± 0.085 (z = -0.05s — PASS)
+  G16b delta=0.44 slip (200 sims):  -5.892 ± 0.125 (z = +6.11s — REJECTED >3s!)
+
+==============================================================================
+SUITE 12: H56 D + W MOTOR OVERWRITE CONCENTRATION (r11_under_overwrites.md)
+==============================================================================
+  Audited non-paren overwrites: n=18 | Target D: 6/18 (33.3% vs 3.95%, p=4.69e-05) | Target W: 4/18 (22.2% vs 2.11%, p=4.77e-04)
+  Combined D + W:               10/18 (55.6%) vs 46/759 (6.06%, 9.2x) | binom p = 1.86e-08 | 253-pair Bonf p = 4.71e-06
+
+==============================================================================
+SUITE 13: H57 PAPER PROVENANCE, P1 DUAL RULES, 150 DPI PITCH & NOTES SKEW
+==============================================================================
+  Scans: fbi_2011_raw_p1_1225x1584.jpg & fbi_2011_raw_notes_1224x1584.jpg
+  Digital 8x8 white-out:    P1 y>=888 min=255.0 | NOTES y>=1112 min=255.0 (pure 255.0)
+  P1 dual vertical rules:   left x=130 px, right x=1135 px | span=1005 px (6.98" @144dpi / 6.70" @150dpi)
+  P1 13-line pitch @150DPI: 51.00 px = 0.3400" (vs US wide-rule 11/32"=0.3438", err=1.1%)
+  NOTES header skew (5 gl): top +1.28 deg, base +0.91 deg -> mean +1.09 deg CW [ref: +1.09 deg]
+
+==============================================================================
+SUITE 14: H58 INVARIANT LOWERCASE m & LOOPED-KNOT R AUTOMATIZATION
+==============================================================================
+  Invariant lowercase m vs N:  overall M 0/30 (0.0%) vs N 30/91 (33.0%) | Fisher p = 5.60e-05
+  Vowel-adjacent m vs N:       M 0/6 (0.0%) vs N 22/27 (81.5%)          | Fisher p = 4.17e-04
+  Looped-knot R (RCBRnSE/PRSE): 16/18 (88.9%) vs 15/51 (29.4%)          | Fisher p = 1.48e-05 (Bonf-24 p = 3.55e-04)
+  CNN-updated (+L22 open R2):   16/19 (84.2%) vs 15/51 (29.4%)          | Fisher p = 7.80e-05
+
+==============================================================================
+SUITE 15: H60 SYMMETRICALLY DETACHED n- CLITIC PIXEL SPACING (DIRECT P1 SCAN)
+==============================================================================
+  Aligned 9/10 clean P1 lines on fbi_2011_raw_p1_1225x1584.jpg (251 gaps):
+  POST_CLITIC_N (n=17): med +11.0 px (rat 0.611) | INTER_WORD (n=52): med +12.0 px (rat 0.658)
+  INTERNAL_N    (n= 9): med  +4.0 px (rat 0.167) | INTRA_STEM (n=173): med  +6.0 px (rat 0.333)
+  MW POST_N > INTRA_STEM: gap p=8.64e-07, rat p=5.67e-06 | Same-glyph POST_N > INTERNAL_N: gap p=0.0013, rat p=0.0016 | INTER > INTRA: p=1.15e-14
+
+==============================================================================
+SUITE 16: H61 SINGLE-HAND WRITER-IDENTITY EQUIVALENCE (DIRECT Q=6.67 SCANS)
+==============================================================================
+  Clean full-height glyphs extracted: P1=330, NOTES_A=176, NOTES_B=191
+  P1 vs NOTES_B W/H        : med  1.000 vs  0.950 | MW p=0.3731 | TOST(+-0.15) p=4.78e-06
+  P1 vs NOTES_B sol_bbox   : med  0.433 vs  0.412 | MW p=0.0262 | TOST(+-0.06) p=2.10e-05
+  P1 vs NOTES_B Sobel slant: med -5.643 vs -6.107 | MW p=0.6169 | TOST(+-3.5) p=1.25e-08
+  P1 vs NOTES_B stroke_w   : med  4.425 vs  4.472 | MW p=0.0000 | TOST(+-0.45) p=2.07e-02
+
+==============================================================================
+SUITE 17: H62 WORLD-CRYPTOGRAM 8-FEATURE MORPHOSPACE & AFFIX-SCRUB TELEPORT
+==============================================================================
+  McCormick Full 8-feat: V=24, IC=0.089, H1=3.893, H2=2.917, dH2=+0.418, BPE=10.75%
+  2D PCA variance explained: 83.3% | Affix-scrub dist to English Char M2 = 0.972 PCA units
+    #1 G14_wordshaped        : Euc=0.868, Cos=+0.961
+    #2 Disemvoweled+-E/-SE   : Euc=1.679, Cos=+0.835
+    #3 Voynich EVA (ZL3b)    : Euc=3.124, Cos=+0.586
+    #4 Plain English         : Euc=3.534, Cos=+0.026
+    #5 English Char M2       : Euc=4.013, Cos=-0.187
+    #Last Zodiac Z340 (SOLV)  : Euc=6.122, Cos=-0.646
+
+==============================================================================
+SUITE 18: H63 BAYESIAN ENTROPY CEILING & H65 3-CLASS 100%-BULLETPROOF HMM
+==============================================================================
+  3-Class Structural HMM (BASE): acc=93.5%, kappa=0.844, Fisher p=5.70e-06 | Mode-B L19-26 recall=8/8 | L26->L27 P(B)=0.903->0.000
+  3-Class HMM under S01 ('mK nE'): acc=93.5%, kappa=0.844, Fisher p=5.70e-06 (100% INVARIANT!)
+  H63 Boltzmann NC Entropy (common_3k, n=102 C>=2 stems): SumH=593.8 bits | Tier-1(<1.5b)=3/102 (2.9%) | OOV=6
+
+==============================================================================
+SUITE 19: H66 MODE-A LOCAL SELF-MUTATION & PHONETIC ANTI-SIMILARITY
+==============================================================================
+  Mode A (n=65) Surface Lag1_ed(no0): 3.349 vs null 4.050 (z=+4.74, perm p=0.0005)
+  Mode A (n=65) Pure-Stem Lag1_ed:    2.744 vs null 2.986 (z=+2.06, perm p=0.0260)
+  Mode B (n=33) Pure-Stem SameLn_ed:  2.242 vs null 2.136 (z=-0.93, 2s p=0.3608)
+  Local ed=1 substs Feat_Sim: dL=0 (n=9) 0.56 (2s p=0.0372) | dL<=1 (n=31) 0.77 (2s p=0.0204) vs marg 1.11
+
+==============================================================================
+SUITE 20: H68 BOX-3 POST-HOC ORGANIC LASSO & P1 vs NOTES PITCH VARIANCE
+==============================================================================
+  Box 3 right wall (L22-L26): text_end=[1010, 1000, 995, 913, 1099] | wall=[1046, 1061, 1033, 981, 1163] (swing=182 px)
+  Post-hoc organic lasso:     Pearson r = +0.9738, p = 0.00508 | clearance = +53.4 +- 15.2 px
+  Pitch CV: P1=50.90+-2.45 px (CV=4.82%) vs NOTES=45.77+-8.84 px (CV=19.32%, 4.0x) | Levene p=0.03226, Fligner p=0.02646
+
+==============================================================================
+SUITE 21: H69 PUNCTUATION COUPLING & H70 M4 LOSSLESS MDL COMPRESSION CLOSURE
+==============================================================================
+  H69 Closing ')' lock: nCBE) 7/14 (50.0%) vs rest 10/158 (OR=14.80, Fisher p=5.81e-05)
+  H69 Closing ')' lock: {nCBE,InG,*XL} 10/14 (71.4%) vs rest 17/158 (OR=20.74, Fisher p=1.18e-06)
+  H69 Hyphen gating: -SE chains (L14/15/20) 9/13 (69.2%) vs Box 3 (L22-26) 0/27 (0.0%) | Fisher p=2.61e-06
+  H70 Lossless MDL Ladder (N=982 chars, V=35):
+    M0 Uniform=5037.0b (5.129 b/ch) | M1 KT-O0=4172.1b (4.249) | zlib=3944.0b (4.016)
+    KT-O1=3568.6b (3.634) | M4 PCFG/WFST (0 fitted stem params)=3269.0b (3.329 b/ch)
+    M4 gain: -675.0b vs zlib (-17.1%) | -299.6b vs KT-O1
+
+==============================================================================
+SUITE 22: H71 ORTHOGONAL RESIDUAL, NUMERAL & BINARY-CHANNEL CLEAN NULL
+==============================================================================
+  Positional Extracts: Line-Init (31L) BG_LL=-8.335 (z=-0.02, p=0.5082) | NOTES Tok-Init (88t) BG_LL=-8.362 (z=-0.97, p=0.8271, Dict4=0)
+  Numeral Structure: Benford p=0.2455 | Monotone runs=11 (exp 10.5, p=0.8211) | Multi-digit>=10 mod 2..26 best=mod 7 (raw p=0.0490, Bonf-25=1.0000)
+  Binary Runs Nulls: n/N resid 24 (exp 24.7, p=0.7651) | Overwrites 16 (exp 15.7, p=1.0000) | Touches 18 (exp 16.4, p=0.5922) -> CLEAN NULL
+
+==============================================================================
+SUITE 23: H73 SINGLE-PEN UNIMODALITY & H74 OPERATOR-GRAMMAR SLOT HIERARCHY
+==============================================================================
+  H73 Single-Pen 1D GMM (NOTES 18L, 3 sittings): mean=3.93+-0.38 px | BIC(k=1)=21.65 vs BIC(k=2)=27.38 (dBIC=+5.73 -> 1 PEN!) | 3-sit KW p=0.4938
+  H73 Single-Pen 1D GMM (P1 13L):                mean=4.16+-0.11 px | BIC(k=1)=-15.07 vs BIC(k=2)=-8.13 (dBIC=+6.94 -> 1 PEN!)
+  H74 Operator Slot Hierarchy: SS_between=3.171 vs null 1.312+-0.486 (z=+3.82, perm p=0.00200)
+      RelPos: AL*=0.00 -> WLD=0.51 -> nCBE=0.77 -> XL*=0.78 | WLD->nCBE 8/13 (PMI=+2.42b, p=5.40e-06)
+
+==============================================================================
+SUITE 24: H75 CAMPAIGN-WIDE MULTIPLE-TESTING AUDIT (31 PROVEN ENDPOINTS, H01-H71)
+==============================================================================
+  Audited quantitative Proven endpoints (H01-H71): n=31
+    Survive Ultra-Strict Bonferroni x200 (p < 2.50e-4): 20/31 (64.5%)
+    Survive Campaign-Wide Bonferroni x71 (p < 7.04e-4): 22/31 (71.0%)
+    Survive BH-FDR q < 0.01 (padded m=71):              26/31 (83.9%)
+    Survive BH-FDR q < 0.05 (m=71 / m=200):             31/31 (100.0%) / 30/31 (96.8%)
+
+==============================================================================
+SUITE 25: H76 HORIZ. STROKE SEGMENTS & SITTING-LOCKED PAPER-ANGLE FLIPS (Q=6.67)
+==============================================================================
+  P1 horiz. segments (n=183):    L->R rising 141/183 (77.0%, med +4.73d, p=5.23e-14) | darker left 146/183 (79.8%, p=8.13e-17)
+  NOTES horiz. segments (n=264): L->R rising 177/264 (67.0%, med +3.12d, p=1.60e-08) | darker left 172/264 (65.2%, p=4.84e-07)
+  NOTES Sitting Slope Flip: Sit1 desc=4/5 (-0.62d) -> Sit2 asc=8/8 (+0.92d) -> Sit3 desc=5/5 (-0.88d) | Fisher p=4.11e-04
+
+==============================================================================
+SUITE 26: H77 INTERNAL VOWEL-SLOT ORTHOGRAPHY, ONSET ENRICHMENT & OOV PARADOX
+==============================================================================
+  Non-code internal vowels (n=47): U=11/47 (23.4% vs 8.7%, p=0.00198) | I=3/47 (6.4% vs 22.9%, p=0.00265)
+  Rounded back O+U (excl. E): 25/37 (67.6% vs 38.5%, p=0.00033) | Y=0/47 (0.0%)
+  Word-initial onset enrichment: 14/57 (24.6% vs 9.5%, OR=3.12, Fisher p=0.00074)
+  H63 OOV Paradox (internal AIOU): 6/31 (19.4%) vs 0/84 (0.0%, OR=inf, Fisher p=0.00026)
+
+==============================================================================
+SUITE 27: H78 REAL-WORLD GENRE CROSS-ENTROPY & NON-TERMINAL VOWEL INVERSION
+==============================================================================
+  Observed McCormick: H_KN3=6.01, H_KN4=6.79 | V_all=23.7% -> V_nt=9.6% (PLUMMETS!) | RLB=41.2%, IC=0.0887
+    #1 M4+_Schriftgrafik   : H_KN4=6.84 | V_all=22.6%->V_nt=7.4% | RLB=46.1% | Euc8=1.235, Cos=+0.954
+    #2 Clinical_ER_Chart   : H_KN4=5.44 | V_all=27.6%->V_nt=29.9% | RLB=21.7% | Euc8=4.195, Cos=+0.167
+    #3 SMS_Text_Shorthand  : H_KN4=4.89 | V_all=23.9%->V_nt=29.0% | RLB=17.6% | Euc8=4.879, Cos=-0.126
+    #4 LowLit_Phon_Speller : H_KN4=3.99 | V_all=30.1%->V_nt=33.7% | RLB=15.9% | Euc8=6.093, Cos=-0.632
+    #5 Plain_English_Diary : H_KN4=2.90 | V_all=36.2%->V_nt=39.4% | RLB=16.9% | Euc8=6.513, Cos=-0.843
+
+==============================================================================
+SUITE 28: H81 WITHIN-BOX CUE-DOMAIN CLUSTERING & H83 6-COMPARTMENT ENTRY FORMATS
+==============================================================================
+  H81 Domain x Block (n=36): MI=0.637b vs null 0.212+-0.084b (z=+5.04, 10k-perm p=0.00030) | chi2=37.28 (p=0.00010)
+  H81 Zero-judgment NUM/FMT/LEX (n=36): MI=0.299b vs null 0.143+-0.075b (z=+2.08, 10k-perm p=0.04140) | chi2=15.30 (p=0.01350)
+  H81 Spatial entropy H(5 blocks)=2.1255b | self-cued lines: 23/31 (74.2%; Box 2 = 0/3, tethered by up-arrow)
+  H83 Hyphen-chain by C1..C6: 16.4%  0.0% 25.0% 53.8%  0.0%  0.0% | chi2=38.14, 5k-perm p=0.00020
+  H83 Numeral      by C1..C6:  0.0% 13.8%  4.2%  0.0% 25.0% 10.3% | chi2=19.80, 5k-perm p=0.00160
+
+==============================================================================
+SUITE 29: H82 P1 L08 BOLD HEADER PULSE & H86 UNSUPERVISED NOTES SEGMENTATION
+==============================================================================
+  H82 P1 L08 vs immediate neighbors L07+L09 (shading ctrl): H med 23.0 vs 18.0 px (MWU p=3.70e-05) | g_p25 med 13.0 vs 19.2 (MWU p=9.61e-06) | rank H #1/13, darkest #1/13
+  H86 NOTES DP-BIC (5-feat pure kinematics, min_len=2): K=2 dBIC=-20.02 L18|L19 | K=3 dBIC=-37.35 L18|L19,L26|L27 | K=4 dBIC=-33.61 L18|L19,L20|L21,L26|L27 -> K*=3 ['L18|L19', 'L26|L27']
+  H86 NOTES K*=3 contiguity: R2=0.467 vs shuffled 0.229+-0.053 (z=+4.50, 5k-perm p=0.00020)
+  H86 live raw-CC cross-check (H, W/H, g_p25, lin_deg): K=2 dBIC=-7.73 L26|L27 | K=3 dBIC=-27.52 L17|L18,L26|L27
+
+==============================================================================
+SUITE 30: H87 RCmSP CROSS-PAGE STAMP & FUZZY NULL | H88 CUED-RECALL ASYMMETRY
+==============================================================================
+  H87 shared 5-consonant cross-page root: CBRNS: ['L02 RCBRnSE', 'L04 RCBRnSE', 'L05 RCBRnSE'] <-> ['L22 RCBRnSE', 'L28 RCBRnSE']
+  H87 shared 5-consonant cross-page root: RCBRN: ['L02 RCBRnSE', 'L04 RCBRnSE', 'L05 RCBRnSE', 'L07 RCBRnE'] <-> ['L22 RCBRnSE', 'L28 RCBRnSE']
+  H87 shared 5-consonant cross-page root: RCMSP: ['L12 nRCmSP'] <-> ['L17 XLRCmSP']
+  H87 sole non-CORE_5 shared 5-consonant root: ['RCMSP']
+  H87 non-code fuzzy ed=1 C>=3 cross-page pairs (n=49 stems): obs=4 vs page-shuffle 3.99+-1.40 (z=+0.01, p_upper=0.6399)
+  H88 Stranger decoder: vocab=73,787 words | anchor strict blind Tier-1=33.2% (H=2.78b) | M4+ filler H=4.517b
+    f= 7.5%: strict blind stranger recovery=2.49% (H63 obs 3.67%) | 109-stem residual ~478b (H63 obs 453-497b)
+    f=10.0%: strict blind stranger recovery=3.32% (H63 obs 3.67%) | 109-stem residual ~474b (H63 obs 453-497b)
+    f=12.8%: strict blind stranger recovery=4.25% (H63 obs 3.67%) | 109-stem residual ~468b (H63 obs 453-497b)
+  H88 Empirical 31-line author replay K=31: Top-1=83.9% (22.9x vs 3.67%) | Box-2 no-arrow 29.7% -> with up-arrow 79.2% (+49.6 pp)
+  H88 Empirical 31-line author replay K=50: Top-1=81.3% (22.1x vs 3.67%) | Box-2 no-arrow 19.0% -> with up-arrow 69.7% (+50.7 pp)
+
+==============================================================================
+SUITE 31: H90 COMPLETE 6-STAMP TAXONOMY & H91 PERSONAL-BIOGRAPHY CORE AUDIT
+==============================================================================
+  H90 6-Stamp Taxonomy: 55/174 (31.6%) unique stamp tokens (58 slots; 3 compounds: L08 nCBRTSE (nCBE*+RCBRn*), L17 XLRCmSP (XL*+RCmSP*), L18 nCBEXL (nCBE*+XL*))
+  H90 Family counts: nCBE*=19, WLD*=13, XL*=10, RCBRn*=8, PRSE*=6, RCmSP*=2 | 5/6 Mode-A lock=48/48 (100.0%) | RCBRn* bridge: 6A/2B
+  H90 CM outside RCmSP*: 0 hits | Non-stamp types (n=98): RC=1, CB=0, RCB=0, RCM=0, MSP=0, SP=3, CM=0, MS=1, WLD=0 (all 6 core n-grams = 0!)
+  H91 ALUPENT (LPNT)       : 1 hit(s) -> ['L14 ALPNTE']
+  H91 SPARKS (SPRK)        : 1 hit(s) -> ['L23 SPRKSE']
+  H91 HOME CARE (HM+CR)    : 1 hit(s) -> ['L30 Hm CRE']
+  H91 BARNES (BRN)         : 7 hit(s) -> ['L02 RCBRnSE', 'L04 RCBRnSE', 'L05 RCBRnSE', 'L07 RCBRnE']
+  H91 R.C.M.Sp (RCMSP)     : 2 hit(s) -> ['L12 nRCmSP', 'L17 XLRCmSP']
+  H91 NEG CTRL: WEST ALTON : 0 hit(s) -> []
+  H91 Strict biographical core verified: 5/5 targets matched | negative control WEST ALTON = 0 hits
+
+==============================================================================
+SUITE 32: H92b ARBITRARY-DEPENDENCE BY-FDR & H93 MULTI-WORD PHRASE-ISLAND NULL
+==============================================================================
+  H92b H01-H91 (k=42, m=91, H_m=5.09): Bonf<0.05=26/42 (61.9%) | BH q<0.05=42/42 (100.0%) | BY(arb.dep) q<0.05=38/42 (90.5%)
+  H92b H01-H91 (k=42, m=250, H_m=6.10): Bonf<0.05=24/42 (57.1%) | BH q<0.05=40/42 (95.2%) | BY(arb.dep) q<0.05=28/42 (66.7%)
+  H93 NONCODE k=2 (n=76): Max=-6.36 vs M4+ -5.49+-0.54 (z=-1.59) | FDR q<0.20=0/76
+  H93 NONCODE k=3 (n=47): Max=-10.52 vs M4+ -9.34+-0.81 (z=-1.44) | FDR q<0.20=0/47
+  H93 NONCODE k=4 (n=27): Max=-13.91 vs M4+ -13.67+-1.10 (z=-0.22) | FDR q<0.20=0/27
+  H93 Summary: 0/150 non-code k=2..4 windows pass FDR q<0.20 (CLEAN NULL) | Scope=ALL stamp collisions: WLD* ('would')=13x, adjacent WLD->nCBE ('would be')=8x
+
+==============================================================================
+SUITE 33: H96 CANONICAL TSV VERIFICATION & H97 HEAPS'/ZIPF SCALING AUDIT
+==============================================================================
+  H96 Canonical TSV: sha256=13e64e7c60da4e83... | sub_rows=191, unified=187, letters=760, CORE_6=55, H63=109, T16_cues=36
+  H97 Full (N=187):     Heaps beta=0.9032 (R2=0.9851) | Zipf alpha=0.3236 | Top10=28.3% | Hapax=91.5% | Elbow 1.039/0.044 (23.85x)
+  H97 Non-CORE_6 (N=132): Heaps beta=0.9639 (R2=0.9995) | Zipf alpha=0.1649 | Top10=15.9% | Hapax=93.4% (open-ended flat tail!)
+  H97 Non-CORE_6 sitting novelty: P1=+48/52 (92.3%) | Sit1=+16/17 (94.1%) | Sit2=+38/42 (90.5%) | Sit3=+19/21 (90.5%)
+  H97 Sliding trajectory: Full TTR(W=25) rho=+0.8174 (line-shuf p=0.0040) vs Non-CORE_6 TTR(W=20) rho=+0.3160 (p=0.4012 NULL) | H63_mean rho=+0.2205
+
+==============================================================================
+SUITE 34: H101 EXACT CTW (D=0..6) CLOSURE & H102 CLEMENTS SSP DUAL-TRACK
+==============================================================================
+  H101 CTW Full Spaced (N=932, A=27): D0=3.9966 D1=3.3920 D2=3.3182 D3=3.2880 D6=3.2813 | d(3->6)=+0.0067 (+6.3b)
+  H101 CTW Non-CORE_6  (N=635, A=27): D0=3.9543 D1=3.7040 D2=3.6834 D3=3.6671 D6=3.6516 | d(3->6)=+0.0155 (+9.8b)
+  H101 CTW StrippedH63 (N=469, A=27): D0=3.6106 D1=3.6128 D2=3.6128 D3=3.6128 D6=3.6128 | d(3->6)=-0.0000 (-0.0b)
+  H101 CTW Full Unsp   (N=760, A=26): D0=4.0439 D1=3.8356 D2=3.7614 D3=3.7033 D6=3.7034 | d(3->6)=-0.0002 (-0.1b)
+  H102 SSP Surface (184 legal C2): CORE_6 (55) >=3C=53/55 (96.4%), illC2=35/55 (63.6%)
+    vs OPAQUE (82) >=3C=56/82 (68.3%, Fisher p=2.78e-05) | illC2=22/82 (26.8%, Fisher p=2.20e-05)
+    vs ANCHOR (21) >=3C=12/21 (57.1%) | illC2=3/21 (14.3%, Fisher p=2.13e-04)
+  H102 Clements-5 gradients: CORE_6 d_init=-0.545/d_fin=-0.709 vs OPAQUE +0.282/+0.321 (MW d_fin p=0.00207) | ANCHOR +0.706/+0.353
+
+==============================================================================
+SUITE 35: H103 24-LETTER ALLOGRAPH ATLAS & H108 LONG-RANGE MI DECAY I(d)
+==============================================================================
+  H103 S Sit-2 Tall/Squat: NOTES_B 19/24 (79.2%) vs NOTES_A 5/20 (25.0%, Fisher p=6.44e-04) | Mode B vs A 19/24 vs 17/46 (p=1.01e-03, Bonf x17=0.0172) | -SE null p=0.796
+  H103 Sub-Bonf controls:  T/t post-R 3/7 vs 1/35 (raw p=0.0113, Bonf x17=0.191, x23=0.259 NS) | I L04-05 3/3 vs 0/4 (raw p=0.0286, Bonf x23=0.657 NS)
+  H108 MI Full Spaced (N=932): I_shuf(1..4)=+0.5313 | I_shuf(5..20)=+0.02354 (z=+5.09, p=0.0020) | d=8..20=+0.00135 (0/13 sig) | WordShuf(5..20)=+0.00657 (p=0.1796, 1/20 sig)
+  H108 MI Non-CORE_6  (N=635): I_shuf(1..4)=+0.3277 | I_shuf(5..20)=+0.00776 (z=+1.20, p=0.1158) | d=8..20=-0.00715 (0/13 sig) | WordShuf(5..20)=-0.00696 (p=0.7944, 1/20 sig)
+  H108 MI StrippedH63 (N=469): I_shuf(1..4)=+0.2284 | I_shuf(5..20)=+0.01590 (z=+2.19, p=0.0140) | d=8..20=+0.01052 (0/13 sig) | WordShuf(5..20)=+0.00727 (p=0.1836, 0/20 sig)
+  H108 Full TokenClass (N=187)      : d1=+0.1372 (p=0.0020) | d7=+0.1528 (p=0.0020) | d5..10=+0.02904 (p=0.0499) | 4/10 lags sig
+  H108 Non-CORE_6 TokenClass (N=132): d1=+0.0004 (p=0.3832) | d7=-0.0252 (p=0.9900) | d5..10=-0.01267 (p=0.9701) | 0/10 lags sig
+
+==============================================================================
+SUITE 36: H106 PROSODY, POISSON CLAUSE CV, CODA-RHYME & ALLITERATION NULL
+==============================================================================
+  H106 Rhythm: 31-line tok CV=0.327 (mean=6.03) | 36-clause tok CV=0.435 vs Zero-Trunc Poisson 0.427+/-0.052 (p=0.583 NULL)
+  H106 Coda-Rhyme (C_last, n=74): 9/74 (12.2%) vs null 12.5% (perm p=0.5942 NULL)
+  H106 Alliteration (C_first, n=74): raw stripped 12/74 (16.2%, p=0.0135) -> excl. H66 ed<=1 (E49 cond null): 7/67 (10.4%) vs 5.58% (cond perm p=0.0440, Bonf x3=0.132 NULL)
+
+==============================================================================
+SUITE 37: H109 LINE-WRAP/CLEARANCE & H110 PUBLIC CASE-FLATTENING ABLATION
+==============================================================================
+  H109 Line-Wrap & Clearance: 0/30 (0.0%) cross-line hyphen/word splits | Tight vertical clearance <=8px: NOTES 6/16 (37.5%) vs P1 0/12 (0.0%, Fisher p=0.0237)
+  H110 Case-Flattening Ablation: 93 lowercase glyphs (64 n + 28 m + 1 v) flattened to 0 in 5/5 public transcripts
+    TSV initial N/n (pre-V 4/0 vs pre-C 2/38): Fisher p=1.10e-04 -> flattened p=1.000 (100% DESTROYED!)
+    Full H32 (22/27 vs 8/64): canonical p=3.67e-10 -> flattened (27/0 vs 64/0) p=1.000 (0/5 public survival!)
+
+==============================================================================
+SUITE 38: H111 SPECTRAL FIEDLER/ed=1 NETWORKS & H114 SHANNON BOUNDS
+==============================================================================
+  H111 Net2 Co-Occ (V=142, E=463, 8 comp): GCC=109/142 (76.8%) | Mode-B outside=21/33 (63.6%) vs inside=17/109 (15.6%, Fisher p=2.56e-07)
+    Blind Fiedler v2 (0 labels): lam2=0.0418 | Mode-A/B sign-cut Acc=87.2% (Fisher p=1.50e-04)
+  H111 Net3 ed=1 Stems (V=93, E=134): <k>=2.88 | GCC=62/93 (66.7%) | C_loc=0.4378 | r_deg=+0.272
+  H114 Shannon Bounds: H(M_760)=988b, H(M_nc)=826b vs H(K_ordered)=1865b (1.89x M_760), H(K_set)=1198b (1.21x M_760 > OTP bound!)
+
+==============================================================================
+SUITE 39: H115 REPEAT-SPELLING STABILITY VS. Ov3=0/48-50 CONTRADICTION
+==============================================================================
+  H115 Cross-Page L>=3 Non-Code Overlap: Case-Aware Ov3=0/50 (22 P1 vs 28 NOTES) | Case-Insensitive Ov3=0/48 (21 vs 27)
+  H115 Clopper-Pearson 95% Upper delta_cons: S1_CORE6(0/132)<=2.24% | S2_NonStamp(0/20)<=13.91% (S2b 0/36<=7.98%) | S3_AllL3(0/152)<=1.95% | S4_Hostile(14/202)<=10.62%
+  H115 Vise at delta=0.30 (needed for Ov3=0): P(S1)=3.57e-21 | P(S2_NonStamp)=7.98e-04 | P(S4_Hostile)=5.94e-16 (NOISY-100%-ENGLISH FALSIFIED!)
+
+==============================================================================
+SUITE 40: H98 OOV COMPOUND-SPLITTING NULL & H117 EXPLORER INTEGRITY AUDIT
+==============================================================================
+  H98 Tier-3B OOV Monsters (n=6: nTOSNENTXSE, vRGLSnE, NOPFSE, mUNSAISTEN, nTSRCROnE, mUNDDLSE): 1-word lex hits=0/6 | strict C>=3+C>=3 common_3k 2-word splits=0/6 (0/6 NULL!)
+  H117 Offline HTML5 Explorer: 371,012 B | sha256=28ba655e62758646... | lines=31, tokens=187, hyps=180, lenses=5x31, figs=16/16, CDN_refs=0 (PASS!)
+
+==============================================================================
+SUITE 41: H118 GRAND UNIFIED 6-THEORY BAYESIAN & SELLKE-BAYARRI-BERGER (E36) AUDIT
+==============================================================================
+  Capped log10L (p_min=1e-4, O5=0.00030): MA_steel=-23.01 | MB=-22.03 | MC=-28.27 | MD=-8.71 | ME=-2.96
+  Uncal p-ratio k=1.00 (N_eff=10.0): P(ME)= 99.99982% | log10 BF(ME/MA)=+20.04, ME/MB=+19.07, ME/MC=+25.30, ME/MD=+5.74 (5.56e+05x)
+  Uncal p-ratio k=0.50 (N_eff= 5.0): P(ME)= 99.86602% | log10 BF(ME/MA)=+10.02, ME/MB=+9.53, ME/MC=+12.65, ME/MD=+2.87 (7.45e+02x)
+  Uncal p-ratio k=0.25 (N_eff= 2.5): P(ME)= 96.46404% | log10 BF(ME/MA)=+5.01, ME/MB=+4.77, ME/MC=+6.33, ME/MD=+1.44 (2.73e+01x)
+  SBB Upper Bound on BF_10 (E36/E47) ME/Rival k=0.25: MA<=1,362.5x | MB<=1,224.2x | MC<=13,264.9x | MD<=8.69x
+  SBB Upper Bound ME/MD: k=1/0.5/0.25 <= 5,702x / 75.5x / 8.69x | Hostile <= 54.6x / 7.39x / 2.72x
+  E47 SBB LOO min ME/MD (drop O5): 37.7x / 6.14x / 2.48x | Hostile LOO: 6.29x / 2.51x / 1.58x
+  E47 Exact Gunel-Dickey O5 BF_10: 4x4 Domain 398.8x (a=1) / 1461.4x (a=.5) | 4x3 Hostile 5.73x (a=1) / 4.57x (a=.5)
+  Uncal LOO min log10 BF (k=0.25): ME/MA=+4.09, ME/MB=+3.84, ME/MC=+5.40, ME/MD=+0.63 (4.3x) | MF=qualitative (E29/H46)
+
+==============================================================================
+SUITE 42: H119 PUBLIC-TRANSCRIPTION OPTICAL CONFUSION & CASE-FLATTENING AUDIT
+==============================================================================
+  Canonical lowercase glyphs: 93/760 (12.24%: n=64, m=28, v=1) -> H110/H119 5-source case-flattening = 444/658 (67.5% cognitive normalization)
+  Top-15 Optical Twin Enrichment (base 51/276=18.5%): S_ISO 11/15 (73.3%, Fisher p=2.47e-06) | S_ANI 12/15 (80.0%, Fisher p=1.45e-07) | Top-25% S_ISO=115/171 (67.3%), Top-50%=154/171 (90.1%)
+  Active-24 Core Optical Mantel (26 audited twins, 1,000 perms): r=+0.7359, p=0.0010 (full Q=6.67 276-pair H119 ref: S_ISO r=+0.3449, S_Q90 r=+0.3882, AUC=0.8041, p=0.0001)
+
+==============================================================================
+SUITE 43: H121 WAYNER M4+ MIMIC ROUND-TRIP, CAPACITY & 1-CHAR AVALANCHE AUDIT
+==============================================================================
+  H121 Live Wayner M4+ Mimic POC: lossless round-trip=100/100 (100.0%) | usable cap=2406.2+/-116.3b (full H121 ref: 1,943.8b net / 971.9b/page)
+  H121 1-Char Benign Slip Avalanche: 100/100 (100.0%) silent fatal desync | downstream BER=49.11%+/-6.62% (~50% random!)
+  H121 Manual Copy Zero-Slip Survival (N=760): at 0.5% slip=2.22% | at 1.0% slip=0.048% (1999 MANUAL/COPY FALSIFIED!)
+
+==============================================================================
+SUITE 44: H125 OVERWRITE CENSUS, ONSET ENRICHMENT & CORE_6 / MODE NULLS
+==============================================================================
+  H125 TSV Census: 18 YES_LETTER_* (L06 WLD double L+D -> 19 let) + 1 YES_DIGIT_3_8 = 20 glyph sites / 19 ind. tokens (+2 TSV/1 L02 blot = 23)
+  H125 Token-Initial Concentration (E40/E49, N=795 alnum): ind-tok 11/19 (57.9%, Fisher p=0.0014) | glyph 11/20 (55.0% vs 24.0%, Fisher p=0.0025)
+  H125 Nested Line-Char-#1 (E40/E49): given tok-init 4/11 (36.4% vs 31/187=16.6%, 1s Fisher p=0.0878 NS) | tok-level 4/19 (1s Fisher p=0.3885 NS)
+  H125 Null Controls: CORE_6 6/20 (30.0% vs 30.4%, Fisher p=1.0000) | Mode A 16/593 (2.70%) vs B 4/202 (1.98%, p=0.7953)
+
+==============================================================================
+SUITE 45: H126 REAL FREEDMEN'S BUREAU SEMI-LITERATE AAVE CALIBRATION (N=15)
+==============================================================================
+  H126 McCormick Live (N=177 alpha, 760 ch): V_all=23.68% -> V_nt=9.61% (dV=-14.08pp) | Fin-E=74.4%, Fin-SE=41.5%
+  H126 vs N=15 Real Semi-Lit AAVE (H126 med V_nt=39.72% [-25.77s], D_M=28.40-29.08 vs 2.10-3.72): 0/15 overlap on 10/10 feats (exact Sign p=6.10e-05, Bonf x10=6.10e-04)
+  H126 L>=3 Non-Terminal Vowelless vs FSSP OOV (10/653=1.53%): Full 113/153 (73.9%, OR=181.6, Fisher p=2.98e-90) | Non-CORE_6 63/99 (63.6%, OR=112.5, p=8.33e-55)
+
+==============================================================================
+SUITE 46: H127 NUMERIC LEDGER, TRIAD (71,74,75), HIGHWAY & NANPA NULL TESTS
+==============================================================================
+  H127 TSV Numerics: 16 digit-bearing (14 standalone + 2 embedded) | Same-line NUM+ALPHA: 14/14 (100.0%, E45 within-line perm p=0.00220 / global 187-slot p=0.02590)
+  H127 Triad (71,74,75) Span<=4: 574/970299 (p=5.92e-04 on [1..99]; 262/103823 p=2.52e-03 on [29..75])
+  H127 Box 3 Ledger: line-init 4/4 vs 1/27 (Fisher p=1.59e-04) | packing 7/13 in 4/31 lines (E45 28-win scan p=0.01120; unadj binom 5.00e-04)
+  H127 Nulls: 1999 STL->ORL Highway 1/8 ([75] only) | NANPA 3-digit legal 1/3 ([651]; 194/175 ILLEGAL 1xx, p=0.0397)
+
+==============================================================================
+SUITE 47: H131 187-TOKEN PARTITION, SHANNON EQUIVOCATION & FANO ERROR FLOOR
+==============================================================================
+  H131 187-Token Partition: Anchors/Num=39 (1A=13+1B=26) + CORE_6=55 (2A=19+2B=36) + Opaque=93 (3A=80+3B=6+3C=7) = 187
+  H131 Live Ch3 (E35-Fixed Unif, 3K V=2,994): 3A med|C3|=72.5, meanH3=5.57b (All93=479.0b), Fano Pe>=88.0%, 3B_OOV 0-Ch2=6/6
+  H131 Live Ch3 (E35-Fixed Unif, en-US V=48,026): 3A med|C3|=927.5, meanH3=9.10b (All93=795.5b), Fano Pe>=95.9%, 3B_OOV 0-Ch2=4/6
+
+==============================================================================
+SUITE 48: H133 CORPUS-WIDE GEMINATE SUPPRESSION (4/587=0.68%) & L>=6 LOCK
+==============================================================================
+  H133 Live TSV Audit (N=760 letters, 173 alpha toks, J=0): adj doubles=4/587 (0.68%): [('L04', 'PRPPIT'), ('L04', 'XLYPPIY'), ('L07', 'GDDMNSE'), ('L30', 'MUNDDLSE')]
+  H133 Suppression vs i.i.d. IC (8.99%): 13.2x suppressed (1s binom p=4.75e-19) | 0/587 EE,SS,TT,LL,RR,NN
+  H133 Localization (E46 173-alpha denom): L>=6 4/35 (11.4%) vs L<6 0/138 (Fisher p=0.00145) | 3B_OOV 1/6 (1s Fisher p=0.13277 NS)
+
+==============================================================================
+SUITE 49: H138 LOW-DOF OOS M_E*_10 CROSS-PAGE (P1->NOTES) & OCP ABLATION
+==============================================================================
+  H138 OOS Fold 1 (Fit P1 ONLY -> Predict NOTES, 7/7 OOS R26-35, 100 MC): V_nt 10.42% vs 9.13% | IOC 0.0939 vs 0.0867 | SSP_gap pred=+45.0pp | Gem 0.33% vs 0.49% | P(Ov3=0)=100%
+  H138 OCP Ablation (E49: O18 fitted on Full [6/6 un-fitted R26-35], OOS on Fold 1; obs Gem=0.68%): M_E*_9=3.18+/-0.71% (z=-3.52 FAIL!) -> M_E*_10=0.37+/-0.24% (z=+1.31 PASS!)
+
+==============================================================================
+SUITE 50: H137 / H140 CRRU CASELOAD & 1999 DOMAIN-LEXICON FINGERPRINT CHECK
+==============================================================================
+  H140 CRRU Vowel-Shell Contrast: McCormick (N=760) V_all=23.7%->V_nt=9.6% (-14.1pp, Fin-E=74.4%, Fin-SE=41.5%) vs Somerton Man (N=44) 34.1%->37.5% (+3.4pp, 0% -E/-SE)
+  H137 Domain-Lexicon Geminate Rejection (McC 4/587=0.68% vs 2.00-4.99%): FAA_7340.2 p=1.76e-03 | NWS_METAR p=8.62e-03 | Sports_Core p=2.99e-06 | Drug_Full p=1.80e-07
+  H137 Clinical Geminate Rejection: Med_AZ (4.91%) p=5.84e-09 | Nursing_Core (4.99%) p=3.80e-09 (ALL 4/4 WHOLE-DOC DOMAINS REJECTED!)
+
+==============================================================================
+SUITE 51: H145 CORE_6 FINITE-STATE MARKOV GRAMMAR & BOUNDARY SYNTAX (187 TOKS)
+==============================================================================
+  H145 Pure 7x7 (N=156): MI=0.3196b (G2=69.12) vs null 0.1688+/-0.0322b (z=+4.68, 2000-perm p=0.00050)
+  H145 Ext 8x8 w/BOS+EOS (N=218): MI=0.4126b (G2=124.70) vs null 0.1994+/-0.0279b (z=+7.64, 2000-perm p=0.00050)
+  H145 Boundary Locks: WLD*->nCBE*=8/13 (EOS=0/13, p=0.00050) | nCBE* BOS=0/18, EOS=9/18 | XL* EOS=5/8, ->OTH=0/8 | BOS->OTH=29/31
+  H145 Mode-A Gate (5/6 non-RCBRn*): 47/47 (100.0%) vs OTHER 90/132 (68.2%, Fisher p=4.53e-07)
+
+==============================================================================
+SUITE 52: H147 WORKING-MEMORY CHUNK LOAD (31 LINES & E44 H69 14 PAREN CLAUSES)
+==============================================================================
+  H147 (E44 Verbatim H69 14 Parens): 14/14 <=5 cont (max=5, mean=2.29) | Cowan[3..5]=57.1% vs 28.2% (p=0.0068) | CV_tok=0.582 (p=0.1064 NS; P1-10m 0.504, p=0.0644)
+  H147 All 31 Lines (187 toks, 125 cont): mean=6.03 tok / 4.03 cont (med=4.0) | Cowan[3..5]=71.0% (p=0.0002) | Miller[5..9]=71.0% (p=0.0002) | Mode-A <=5: 22/23 (95.7%)
+  H147 NOTES Exhaustive Enclosures: 4-block Mode Purity=100% (15/680, exact p=0.0221) | 6-seg CV_tok=0.629 (2500/6188, exact p=0.4040 CLEAN NULL)
+
+==============================================================================
+SUITE 53: CAMPAIGN-WIDE H01-H180 MULTIPLE-TESTING AUDIT (BH-FDR & BY-FDR, M5)
+==============================================================================
+  M5 H01-H180 (k=76, m=180, H_m=5.77): Bonf<0.05=39/76 (51.3%) | BH q<0.05=76/76 (100.0%) | BY(arb.dep) q<0.05=63/76 (82.9%)
+  M5 H01-H180 (k=76, m=360, H_m=6.46): Bonf<0.05=33/76 (43.4%) | BH q<0.05=73/76 (96.1%) | BY(arb.dep) q<0.05=44/76 (57.9%)
+
+==============================================================================
+SUITE 54: H153 5-BUCKET BIT-BUDGET DECOMPOSITION & MODE A->B AFFIX INVERSION
+==============================================================================
+  H153 760-Alpha Partition: B1_CORE6=242 (31.84%) + B2_Affix=155 (20.39%) = 397/760 (52.24% Shell) | B3_T12=44a+35d | B45_T45=319 (41.97%)
+  H153 Mode A (23L) vs B (8L): Shell 54.57% vs 33.84% (p=0.0030) | Affix-B2 INVERTED 16.42% -> 28.00% (p=0.0130) | T12 Signal 9.32% vs 10.52% (p=0.8111 NULL)
+
+==============================================================================
+SUITE 55: H155 PARALLEL TRIADS (#1/4,495), XL BOOKEND & COPY-MUTATE ENGINE
+==============================================================================
+  H155 M1 L09-L11 Triad: pos_sim=0.7222 -> rank #1/4,495 (exact p=0.000222) | M2 P1 XL T_*_XL 3/4 vs 0.1047 (binom p=0.00422) | M3 PP adj=2/187
+  H155 M6 Within-Line Non-Stamp Copy-Mutate (n=69 adj pairs): raw nsim=0.3212 vs 0.2411 (z=+4.13, p=0.00050) | affix-stripped 0.1417 vs 0.1061 (z=+1.85, p=0.03848)
+
+==============================================================================
+SUITE 56: H156 BLIND UNSUPERVISED MORPHEME DISCOVERY (HARRIS 1955 + 2-PART MDL)
+==============================================================================
+  H156 Harris (1955): -SE$ AV_pred=14 (#1) | H(fin_ch)=1.652b (len>=2, N=165) / 1.821b (all 173) | Unspaced 2-gram jump=+1.421b (2.629 vs 1.208b)
+  H156 Blind 2-Part MDL: Spaced 11/11 (100.0% grammar, +784.7b): ['E$', 'SE$', 'CB', 'WL', 'WLD', 'CBE$', 'NCBE$', '^NCBE$', 'WLD$', 'XL', 'CBR']
+  H156 Blind 2-Part MDL: Unspaced 8/8 (100.0% grammar, +352.5b, 0 spaces): ['SE', 'CB', 'WL', 'WLD', 'CBE', 'NCBE', 'CBR', 'XL']
+
+==============================================================================
+SUITE 57: H157 FRISCH-PIERREHUMBERT-BROE (2004) OCP-PLACE DISSOCIATION (14C)
+==============================================================================
+  H157 Contiguous C1=C2 (14C, N=259): 4 vs 27.02 (O/E=0.148) vs Vowel-Sep C1V+C1 (N=30): 5 vs 5.00 (O/E=1.000, Fisher p=0.00082 -> ORTHOGRAPHIC!)
+  H157 Distinct OCP-Place C1!=C2 (LAB/COR/DOR): Full adj 147/143.17 (O/E_cond=1.027) | Stripped Cores 64/62.87 (O/E_cond=1.018) | Vowel-Sep 17/16.70 (O/E_cond=1.018) -> CLEAN NULL!
+
+==============================================================================
+SUITE 58: H159 BLIND UNSUPERVISED NOTES BOX-BOUNDARY SEGMENTATION (PURE TEXT)
+==============================================================================
+  H159 Exhaustive Z5 Segmentation: K=4 GT (L18|19,L21|22,L26|27) rank #6/680 (exact p=0.00882) | K=5 Blind OPT=(L15|16,L18|19,L21|22,L26|27) TP=3/4 (F1=75.0%, ARI=+0.781, exact p=0.00840)
+  H159 Sliding-Window Top Gaps: Z5_w2 #1=L21|L22 (3.875, Box2|3) | CharBigram JSD_w2 #1=L30|L31 (0.915, Box4|5) [global JSD=NULL]
+
+==============================================================================
+SUITE 59: H161 ZIPF STROKE-ECONOMY NULL & POISSON J=Q=0 TEST
+==============================================================================
+  H161 Stripped Cores (356 a) vs Disemv_3K: r=+0.8536 (p=2.97e-08) | vs BlockStrokes: r=-0.0030 (p=0.9886, NULL!)
+  H161 Ricky FULL (760 a) vs Eng_3K: r=+0.7215 (p=3.19e-05) | Poisson P(J=0 & Q=0): Disemv=14.5% (E=0.95,0.98), Eng=7.9%
+
+==============================================================================
+SUITE 60: H162 POSITIONAL INITIAL-SALIENCE FUNNEL & E50 TIER-5 LOCK
+==============================================================================
+  H162 Suffixed Funnel (N=85): H(1)=3.869 -> H(L)=3.077 b (dH=+0.792 b, {R,N,L,T}=63/85=74.1%) | Bare (N=23): dH=-0.422 b (NULL!)
+  H162 Cons Alignment: All NS L>=2 (N=99) dR_init=+0.2217, dR_diag=+0.3369, r(R_fin,E_med)=+0.858 | E50 Tier-5 ONLY (N=78) dR_init=+0.1540, dR_diag=+0.2898, r(R_fin,E_med)=+0.853
+
+==============================================================================
+SUITE 61: H164/E51 CASE CENSUS (28 m/3 M), STEGO CEILING & CTW INCOMPRESSIBILITY
+==============================================================================
+  H164/E51 Case Census (760 a): N=64n/27N, M=28m/3M (2/3 M H56 overwrites), V=1v/1V, 21 other=636 upper (0 lower) -> 679/760 (89.3%) 0-bit!
+  H164 Residual Case Ceiling: Shannon=55.14 b | Exact Comb=46.40 b (5.80 ASCII B) | P_alnum=91 odd/96 even (H0=0.9995 b) | CTW D0=184.88 < D2=185.79, D4=185.82 b (incompressible!)
+
+==============================================================================
+SUITE 62: H165 ANCHOR-COMPRESSION LAW & TIER 4+5 STEM LENGTH PROFILE
+==============================================================================
+  H165 Primary Anchors (n=9): C_st/C_eng=28/28 (100.0%) | L_st/L_eng=32/46 (69.6%) | Content Surface L_raw/L_eng=40/44 (90.9%)
+  H165 E50 T4+T5 Stems (N=104): mean L_st=3.048 (SD=1.579), L<=3=79/104 (76.0%) [implies spoken L_eng~4.2-4.8 ch; R5 Latinate BF<10^-270]
+
+==============================================================================
+SUITE 63: H167 31-LINE / 6-BOX M_E*_10 OUTLIER & CIPHER-NEEDLE SCAN
+==============================================================================
+  H167 31-Line M_E*_10 Outlier Scan: LOO NLL Bonf<0.00161=0/31, BH-FDR<0.05=0/31 (min q=0.0891) | max z_H1=+1.32 (0/31 flat-cipher needles!)
+  H167 Per-Line Caesar Control: 21/31 lines peak at unshifted shift=0 (native English bigrams; L01/L31 are literal header/D-W-m-Y footer)
+
+==============================================================================
+SUITE 64: H168 SUB-LEXICAL MOTOR GROOVES & TIER-5 BIGRAM COMPRESSION
+==============================================================================
+  H168 Non-Stamp L>=2 Cores: N=99 cores -> 187 bigrams (89 unique) | MK=4x (46.3x vs Disemv_3K, pages=['NOTES', 'P1'])
+  H168 E50 Tier-5 Compression (N=78 stems, 147 bigrams): 68 unique vs 93.12+/-4.78 matched Eng (-27.0%, z=-5.25, p<0.0005!)
+
+==============================================================================
+SUITE 65: H171 GOH-BARABASI BURSTINESS & ALTMANN RECENCY-PRIMING CURVE
+==============================================================================
+  H171 CORE_6 Mode-A Metronome (N=143): nCBE* B=-0.275 (Kim-Jo B_n=-0.301, med=5.5, p_lo=0.0205) | ANY_CORE6 flip Full +0.145 -> ModeA -0.114 | XL* B=+0.152
+  H171 Non-Stamp Verbatim Repeats (7 types, M=7): lag=1=2/7 (28.6% vs null 1.0%, p=0.0020) | lag 2..10=0/7 (0.0% bimodal!)
+
+==============================================================================
+SUITE 66: H172 PURE-TEXT ZERO-LEAKAGE STYLOMETRY (P1 vs NOTES, ZERO PIXELS)
+==============================================================================
+  H172 Exact Page Alpha Counts: P1=366 a (122 C stripped) + NOTES=394 a (182 C stripped) = 760 a
+  H172 Zero-Leakage Strict Bigrams Only (n=2, M=80): Cosine Delta(P1,NOTES)=0.5640 vs nearest other 0.7010 (rank #1/77, z=-4.18 -> #1 UNITY!)
+
+==============================================================================
+SUITE 67: H173 HANDWRITTEN NUMERALS ATLAS (35 DIGITS, '0'=0/35, PIXEL AUDIT)
+==============================================================================
+  H173 Digit Census: 35 digits (9 P1 + 26 NOTES) across 16 tokens | '0'=0/35 (p_unif=0.02503, p_ledger12%=0.01140)
+  H173 Digit Counts (1-9): {'1': 6, '2': 4, '3': 3, '4': 4, '5': 5, '6': 3, '7': 5, '8': 1, '9': 4}
+  H173 Raw Q=6.67 Pixel Check: L23 [3/8]6 overwrite area=288 px vs adjacent '6'=177 px (+111 px composite overwrite PASS!)
+
+==============================================================================
+SUITE 68: H174 ZIPF-MANDELBROT, CHAO1 UNSEEN VOCAB & HEAPS SCALING DICHOTOMY
+==============================================================================
+  H174 Ricky FULL (N=187): V=142 (TTR=0.759), f1=130 (V1/V=91.5%, P0=69.5%), Chao1=1349.1 (bc=1190.1), Top6=24.1%, Heaps_b=0.903
+  H174 Ricky Non-Stamp (N=132): V=121 (TTR=0.917), f1=113 (V1/V=93.4%, P0=85.6%), Chao1=1033.1 (bc=912.0), Top6=11.4%, Heaps_b=0.964 (>19/19 writers!)
+
+==============================================================================
+SUITE 69: H175 P1 L09-L13 ICONIC TRIAD & FOOTER QUANTITATIVE AUDIT
+==============================================================================
+  H175 P1 L09-L13 Block (U062-U090, N=29): E50 Tiers=(T1:4, T2:0, T3:13, T4:2, T5:10) | 71+74+75=220 != 194 (+26) | Ordinal cskel lev=9 | C(31,3)=4495
+  H175 E35 Collision Wall: Triad 6 open stems H_3=36.43 b (3K) / 57.78 b (en-US) | Full 12 T4+T5 H_3=77.29 b / 115.53 b
+
+==============================================================================
+SUITE 70: H176 CROSS-PAGE SPATIAL DENSITY, MARGIN GEOMETRY & 156 GAPS
+==============================================================================
+  H176 Calibrated Geometry (149.36 DPI, 0.17006 mm/px): P1=208.3x150.7 mm, NOTES=208.2x188.1 mm | Aligned Gaps=77+79=156
+  H176 P1 Exhaustive 12-Split Changepoint: #1/12 = L08|L09 (k=8, mean F=18.61, F_W=24.82, F_ML=12.39)
+  H176 Raw Scan Dims Verified: P1=(1225, 1584), NOTES=(1224, 1584) (static-2D 070-22 compliant)
+
+==============================================================================
+SUITE 71: H177 187x187 SIMILARITY NETWORK, LOUVAIN & 7TH-STAMP CLOSURE
+==============================================================================
+  H177 Full 187x187 (ed<=1): E=434 (dens=2.50%), GCC=73, trans=0.878 | NS L>=2 (108): E=222
+  H177 7th-Stamp Closure: cross-page freq>=3 exact raw=0, L>=3 stems=0 | max L>=3 xpage ed<=1 ball=4 across 67 stems (0/67 BH-FDR -> CORE_6 COMPLETE!)
+
+==============================================================================
+ALL 71 SUITES (H01-H180, INCL. Q=6.67 FBI SCANS) COMPLETED CLEANLY IN 46.94s (EXIT 0)
+==============================================================================

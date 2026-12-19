@@ -1,0 +1,356 @@
+% ============================================================================
+% Clean Journal-Ready Submission Manuscript for Cryptologia (Taylor & Francis)
+% Companion Bibliography: ricky_mccormick_references.bib (76 pure-ASCII entries)
+% Main Figures (7): fig3, fig5, fig1, fig13, fig14, fig8, fig15
+% Online Supplementary Figures (8): S1-S8 (fig2, fig4, fig6, fig7, fig9, fig10, fig11, fig12)
+% Online Supplementary Table S1: SUPPLEMENT_TABLE_S1_CROSSWALK.md
+% ============================================================================
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+\title{When an Unsolved Cryptogram Is Not a Cipher: Forensic Paleography, Information-Theoretic Bounds, and Vernacular \emph{Schriftgrafik} in the 1999 Ricky McCormick Notes}
+\author{Anonymous Authors\\(Double-Blind Review Submission)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Suggested Running Head:} Negative Cryptanalysis of the 1999 Ricky McCormick Notes\\
+\noindent\textbf{Keywords:} Ricky McCormick notes; negative cryptanalysis; forensic document examination; ANSI/ASB Standard 070-22; NIST SD19; Context-Tree Weighting; stylometry; Bayesian Synthetic Likelihood; vernacular literacy; \emph{Schriftgrafik}.\\
+\noindent\textbf{Reproducibility Archive:} Offline 64-suite script \texttt{reproduce\_all\_findings.py} (v4.5), canonical corpus \texttt{mccormick\_canonical\_tokens.tsv} (SHA-256 \texttt{13e64e7c60da4e833085d7e416e4c09aee59325f26248de8ea0cd8efdf39bb1f}), zero-CDN explorer \texttt{mccormick\_explorer.html}, bibliography \texttt{ricky\_mccormick\_references.bib} (76 entries), and Online Supplementary Table~S1 (\texttt{SUPPLEMENT\_TABLE\_S1\_CROSSWALK.md}).
+
+\begin{abstract}
+\textbf{Background:} The two handwritten notes recovered from Ricky C.\ McCormick in June 1999 and publicized by the FBI in 2011 remain a prominent unsolved forensic cryptogram, yet no peer-reviewed quantitative study has evaluated them.
+
+\textbf{Methods:} We assemble a case-preserving corpus (\texttt{mccormick\_canonical\_tokens.tsv}: 187 unified / 191 sub-tokens) from raw 150-DPI FBI scans and April 2011 Quantico broadcast stills. We test ciphers, shorthands, foreign languages, covert channels, phrase islands, and compound splitting against positive controls; calibrate handwriting against 8 adult NIST SD19 writers (1,037 glyphs) and cross-validate writer unity via pure-text stylometry against 19 historical writers; measure MDL, exact Context-Tree Weighting, mutual information $I(d)$, sonority, Zipf--Mandelbrot scaling, and burstiness; apply Benjamini--Yekutieli FDR; and enforce ANSI/ASB 070-22 limits.
+
+\textbf{Results:} Ciphers, shorthands, languages, covert channels, phrase islands (0/151), run-on compounds (0/6 OOV), and per-line cipher needles (0/31) fail. Instead, the text follows an orthographic micro-grammar (\texttt{n/N} $p{=}1.08\text{e-}8$; 45.7\% \texttt{\{R,L\}} codas; orthographic anti-gemination without OCP-Place), dual-track sonority ($p{=}2.20\text{e-}5$), a blind 3-class HMM ($\kappa{=}0.844$), minimax \texttt{CTW(6)} closure, and two-regime scaling. Both NIST SD19 morphology ($\text{AUC}{=}0.981$) and zero-leakage consonant-bigram stylometry (\#1/106) support internal single-author unity; external attribution remains Inconclusive. Bayesian likelihood bounds English semantics to 2.2\%--3.0\% (95\% UB ${\le}8.5\%$--12.8\%); box cues cluster ($p{=}0.00010$), a 10,000-persona audit isolates 3--5 anchors ($p{=}0.0008$--0.0015), and 58/70 (82.9\%) endpoints survive \texttt{BY-FDR}.
+
+\textbf{Conclusions:} The notes represent a vernacular low-literacy cued-recall pocket record executed through \emph{Schriftgrafik} mechanics. We pre-register a 4-trigger falsification protocol ($\text{AUC}{=}1.000$) for 4--5 unreleased FBI \texttt{Q3} pages.
+\end{abstract}
+
+\section{Introduction and Archival Provenance}
+\label{sec:intro}
+
+\subsection{Primary-Source Case Record}
+
+On June 30, 1999, the body of 41-year-old Ricky C.\ McCormick (DOB June 14, 1958) was discovered near West Alton, Missouri \citep{majorcasesquad1999}. Investigators recovered two folded handwritten sheets (\texttt{P1} and \texttt{NOTES}) from his trouser pockets. After internal reviews by the FBI Cryptanalysis and Racketeering Records Unit (CRRU) and the American Cryptogram Association produced no decipherment, the FBI issued a public appeal on March 29, 2011 \citep{fbi2011}. Fifteen years later, thousands of crowdsourced decryptions circulate online, yet zero peer-reviewed statistical, computational-linguistic, or forensic-paleographic studies have examined the corpus.
+
+Direct visual audit of the 11-page FBI Vault FOIA release (\emph{Ricky McCormick Part 01 [Final]}, Lab Nos.\ \texttt{011126008 LQ}, \texttt{081215003 PF HB}, \texttt{081215003 PF AAQ}; \citealp{fbi2011}), St.\ Louis Major Case Squad Report \#318 \citep{majorcasesquad1999}, and \citet{tritto2012} corrects four claims repeated across secondary accounts:
+
+\begin{enumerate}
+\item \textbf{External authorship was never established by the FBI.} An August 4, 2009 FBI Questioned Documents Unit (QDU) report (Vault p.~4) states that examiners never compared \texttt{Q2}/\texttt{Q3} against known McCormick exemplars. Vault p.~7 (March 12, 2002) further notes that physical Specimen \texttt{Q2} was marked for separate return to the submitting St.\ Charles County agency, while case documents and digital records remained in FBI custody.
+\item \textbf{The ``up to three days before his death'' window lacks physical corroboration.} Neither the 2002 nor the 2008--2010 QDU reports recorded paper watermarks, electrostatic latent indentations (ESDA), or ink-dating assays supporting that window.
+\item \textbf{Family members denied the boyhood-cipher narrative.} In \citet{tritto2012}, McCormick's mother (Frankie Sparks) and cousin (Charles McCormick) rejected press statements that he used codes since childhood, recalling that he was functionally illiterate and ``sometimes jotted down nonsense he called writing.''
+\item \textbf{Unreleased pages remain in FBI custody.} While the 2002 report listed ``two pages'' (\texttt{Q2}), 2008--2010 CRRU/QDU reports list ``Six'' or ``Seven various documents (Item \# 13, 14, 16, \& 35)'' under Specimen \texttt{Q3} (Vault pp.~2, 4--5), leaving 4--5 pages unreleased.
+\end{enumerate}
+
+\subsection{Prior Art (2011--2026) and Research Gap}
+
+Prior commentary spans law-enforcement cryptanalysis \citep{olson2000} and informal surveys \citep{gessler2011,schneier2011,pelling2024,schmeh2018,bauer2017,dunin2023}. \citet{gessler2011} noted recurring \texttt{WLD}, \texttt{NCBE}, and \texttt{-SE} endings alongside the ambiguous tilde-like glyph, \citet{schneier2011} suggested non-cipher personal shorthand or a hoax, and \citet{pelling2024} observed phrase-like framing. Yet no prior study has built a case-preserving transcription from the raw March 2011 150-DPI FBI JPEGs, tested classical and advanced ciphers against positive controls, calibrated handwriting against NIST SD19 writers under ANSI/ASB Standard 070-22 alongside pure-text stylometry, benchmarked orthography against historical semi-literate African American Vernacular English (AAVE) and Adult Basic Education (ABE) spelling research, or derived formal information-theoretic bounds paired with a pre-registered test for unreleased \texttt{Q3}. This study fills that gap as a benchmark in \emph{negative cryptanalysis}: separating encryption from structured non-cipher notation in short historical documents.
+
+\section{Materials and Canonical Corpus}
+\label{sec:materials}
+
+\subsection{Primary Image Masters and April 2011 Broadcast Recovery}
+
+Current PNGs on \texttt{fbi.gov} are upscaled web derivatives. Direct Laplacian sharpness comparison confirms that the March 29, 2011 raw gallery JPEGs preserved via the Wayback Machine ($1225 \times 1584\text{ px}$ \texttt{P1}; $1224 \times 1584\text{ px}$ \texttt{NOTES}; JFIF 150~DPI, $Q = 6.67$) retain $8.4\times$--$13.4\times$ higher edge energy than live \texttt{fbi.gov} PNGs. All pixel measurements here use those raw $Q = 6.67$ public-domain FBI masters exclusively.
+
+Continuous-tone stills from April 2011 Internet Archive Quantico broadcasts (\texttt{CNN\_20110409\_210000}, CNN still \texttt{t1larg.coded.note.cnn.jpg}, and WTTG Fox~5 DC \texttt{WTTG\_20110405\_030000}; \citealp{cnn2011}) resolve four contested sites across the right-side \texttt{NOTES} smudge: (1) \texttt{L22} separates \texttt{WSRE} and \texttt{BRnSE} with an open second \texttt{R}; (2) \texttt{L23} reads \texttt{175 RtRSE} (not \texttt{173}); (3) frames of Dan Olson holding \texttt{NOTES} show blank paper below \texttt{L31} beneath the $y = 1112$ photocopy shadow; and (4) CNN's Quantico whiteboard shows FBI analysts transcribing \texttt{P1 L10} as \texttt{ON|DE 74}, omitting the full-height \texttt{S} in \texttt{ONSDE 74} and flattening lowercase \texttt{n} to \texttt{N}. For CC-BY-4.0 distribution, broadcast stills are cited solely by permanent Internet Archive URL and are not reproduced in any figure.
+
+\subsection{Canonical Tokenization, Public Transcription Failure, and Optical Confusion}
+
+The 31-line consensus transcript (\texttt{P1 L01--L13}, \texttt{NOTES L14--L31}) is archived as \texttt{mccormick\_canonical\_tokens.tsv} (20,411~B, 191 sub-token rows $\times$ 21 columns, SHA-256 \texttt{13e64e7c60da4e833085d7e416e4c09aee59325f26248de8ea0cd8efdf39bb1f}), passing 15/15 reconciliation checks (Table~\ref{tab:corpus}). Collapsing four hyphen- or narrow-gap split pairs yields 187 unified tokens. All 38 visually ambiguous glyph sites were logged prior to modeling so downstream theorems could be stress-tested under simultaneous worst-case flips. Preserving lowercase cursive \texttt{n}, \texttt{m}, and \texttt{v} alongside uppercase capitals was indispensable: all-caps standardization erases the strongest internal orthographic regularity in the notes.
+
+\begin{table}[htbp]
+\centering
+\caption{Canonical corpus summary (\texttt{mccormick\_canonical\_tokens.tsv}).}
+\label{tab:corpus}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Structural Metric} & \textbf{\texttt{P1} (\texttt{L01--L13})} & \textbf{\texttt{NOTES} (\texttt{L14--L31})} & \textbf{Total (\texttt{P1+NOTES})} \\
+\midrule
+Lines / Physical Sittings & 13 / 1 (wide-ruled) & 18 / 3 (unruled, 5 boxes) & 31 / 4 \\
+Unified Tokens / Sub-Tokens & 86 / 88 & 101 / 103 & 187 / 191 \\
+Alphabetic Letters / Digits & 391 / 9 & 369 / 26 & 760 / 35 \\
+\texttt{CORE\_6} Structural Stamps & 31 (36.0\%) & 24 (23.8\%) & 55 (29.4\%) \\
+Lowercase Glyphs (\texttt{n, m, v}) & 47 & 46 & 93 (12.2\% of $\alpha$) \\
+Parenthesis Pairs / Hyphens & 10 / 2 & 4 / 9 & 14 / 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Aligning five full public transcriptions from 2011--2026 (\texttt{WIKI\_2011}, \texttt{AFTERDAWN\_2011}, \texttt{PUZZLING\_SE\_2016}, \texttt{SCHMEH\_2018}, \texttt{DCODE\_2026}; Supplementary Figure~S6) exposes severe case-sensitive error ($\text{CER}_{\text{cs}} = 15.47\%$--$18.99\%$, mean 17.31\%) versus case-insensitive $\text{CER}_{\text{ci}} = 4.03\%$--$8.05\%$: $60\%$--$74\%$ of errors stem from flattening McCormick's 93 lowercase \texttt{n, m, v} glyphs, destroying the \texttt{n}/\texttt{N}, \texttt{m}/\texttt{M}, and detached-\texttt{n-} rules in $0/5$ public transcripts (and erasing cross-page \texttt{RCmSP} in $2/5$). A $24 \times 24$ static pixel optical-confusion matrix across 628 scrubbed $Q = 6.67$ glyphs predicts those 15 years of empirical human cross-letter errors \citep[Mantel $p = 0.0001$, $0/10{,}000$ permutations; Supplementary Figure~S7;][]{mantel1967}: $S_{\text{Q90,ISO}}$ reaches $r = +0.388, \text{AUC} = 0.804$ ($12/15$ top $S_{\text{ANI}}$ pairs confused, $p = 1.45 \times 10^{-7}$; Partial Mantel above generic \texttt{DejaVu} $r = +0.259, p = 0.0001$), confirming that the remaining $444/658$ ($67.5\%$) case-only substitutions reflect editorial all-caps normalization.
+
+\section{Methods and Forensic Standards}
+\label{sec:methods}
+
+\subsection{Positive Controls, Multiplicity Control, and Transcription Sensitivity}
+
+Every cryptanalytic and generative test was calibrated against length-matched positive controls ($100\%$ synthetic cipher recovery; 73,700-corpus dual-codebase 17-constraint ABC; 18,000-corpus Bayesian Synthetic Likelihood following \citealp{wood2010}; zero-leakage 73,798--73,874-word Hunspell/Usenet lexicons, 244,805 positive-PMI bigrams, and 128,971 Moby phrases; and verbatim benchmarks including \emph{Voynich} \texttt{ZL3b}, \emph{Zodiac Z408/Z340}, \emph{Copiale}, \emph{Hamptonese}, 15 Freedmen's Bureau semi-literate AAVE writers, and 4 diplomatic pocket diaries). We enforce arbitrary-dependence Benjamini--Yekutieli FDR control \citep[BY-FDR $q < 0.05$;][]{benjamini2001} across both an initial 42-endpoint audit ($m = 91$) and the full campaign set of $k = 70$ primary endpoints ($m = 170$). Transcription robustness evaluates 14 core theorems across 10,000 Monte Carlo draws plus simultaneous worst-case flips over all 38 uncertain glyph sites.
+
+\subsection{NIST SD19 Calibration, Cross-Modal Stylometry, and Formal Bounds}
+
+To replace withdrawn printed-font controls that suffered from pairwise pseudo-replication, we calibrated static $24 \times 24$ template normalized cross-correlation (NCC) against $N = 8$ real adult all-caps block printers from NIST Special Database 19 \citep[\texttt{hsf\_2}, 1,037 glyphs downsampled to 150-DPI stroke-width parity $\text{sw}/H = 0.240$;][]{grother2016} using strictly independent letter-level non-parametric tests (exact sign test across 13 strict-upper letters, paired Wilcoxon test, per-writer ROC-AUC). Independently of pixels, we cross-validated single-author unity between \texttt{P1} and \texttt{NOTES} via pure-text Burrows's Delta (2002) and Evert et al.'s Cosine Delta (2017) against 19 historical writers (15 Freedmen's Bureau AAVE correspondents [$C(15, 2) = 105$ different-author pairs] plus 4 historical diarists: William Clark, Jenkins Lloyd Jones, Lemuel Abbott, Samuel Pepys) across 27 feature and zero-leakage regimes.
+
+Generative and information-theoretic claims rest on four frameworks: (1) a zero-fitted-stem lossless PCFG/WFST compressor (\texttt{M4}), exact multi-alphabet Context-Tree Weighting \citep[$\text{CTW } D = 0\text{..}6$;][]{willems1995}, and bias-corrected lag-$d$ mutual information $I(d)$ \citep{lin2017}; (2) uniform channel-weighted per-token equivocation $H_i = \log_2 |C_3|$ and Shannon/Fano error floors $P_e$ across \texttt{common\_3k} (2,994 words) and \texttt{en-US.dic} (48,026 words); (3) \citet{wood2010} Bayesian Synthetic Likelihood and 10-observable cross-theory comparison under \citet{sellke2001} calibrated Bayes-factor upper bounds ($\text{BF}_{\text{SBB}} \le 1/(-e p \ln p)$) alongside exact \citet{gunel1974} Dirichlet--Multinomial contingency Bayes factors across correlation-shrinkage exponents $\kappa \in \{1.00, 0.50, 0.25\}$; and (4) empirical sociolinguistic calibration against the $N = 15$ Freedmen's Bureau AAVE corpus (7,202 tokens, 27,517 letters, 10 states incl.\ 2 Missouri soldiers) and modern Adult Basic Education / emergent-writing studies \citep{worthy1996,greenberg1997,greenberg2002,dietrich2001,thompkins2003,ferreiro1982,treiman1993,puranik2011,tighe2015,vagvolgyi2016}.
+
+\subsection{Forensic Document Boundary (ANSI/ASB 070-22) and Reproducibility}
+
+Per \textbf{ANSI/ASB Standard 070-22} (OSAC Registry September 2, 2025, superseding withdrawn ASTM E2290-07a) and ASTM E1658 \citep{ansiasb2022}, all physical observations are conditional on 150-DPI monochrome reproductions: intersecting stroke order, static loop direction, retracing timing, pen pressure, stain chemistry, ESDA indentations, and external attribution to McCormick personally remain strictly \textbf{Inconclusive / No Conclusion}. All 64 verification suites run offline in \texttt{reproduce\_all\_findings.py} (v4.5; 57 \texttt{--no-image}; \texttt{EXIT 0}; zero diffs vs.\ \texttt{reproduce\_output.txt}); Online Supplementary Table~S1 maps every manuscript section to its exact verification suite and closed self-audit entry.
+
+\section{Results}
+\label{sec:results}
+
+We organize results across six thematic domains supported by 7 non-overlapping main plates (Figures~\ref{fig:phys}--\ref{fig:r50}), 5 tables (including a unified endpoint summary in Table~\ref{tab:summary}), and 8 Online Supplementary Figures (S1--S8).
+
+\subsection{Falsification of Ciphers, Shorthands, Languages, Steganography, and Phrase Islands}
+\label{sec:res-nulls}
+
+Every operational criminal cipher class in \citet{olson2000} fails against positive controls:
+
+\begin{itemize}
+\item \textbf{Manual ciphers, shorthands, foreign languages, and 1999 lexicons:} Exhaustive sweeps over Caesar, Atbash, Affine, QWERTY, Rail-Fence, Columnar, Vigen\`{e}re ($k = 2\text{..}20$), Playfair, Bifid, Polybius, T9, simulated annealing, 6,754 vowel-as-consonant maps, sparse substitutions, and 4,499 visual swaps fail ($z = -3.5$ to $-16.0$; controls recover 100\%). Raw $\text{IC} = 0.0888$ and cross-page cosine ($0.9582$) match unshifted English directly. Commercial shorthands and 24 foreign languages fail, including Levantine Arabic dictation ($B/(B+P) = 1/20 = 5.0\%$ vs.\ English 32.5\%, opposite of $P \to B$, $p = 0.0041$). Domain lexicons fail negative controls: 562 medical terms tie Veterinary/Botany ($4.36$ vs.\ $3.90, p = 0.548$) and lose to Auto/Machinery ($8.00, p < 0.001$); 280 St.\ Louis places lose to Boston ($0.78$ vs.\ $2.00, p < 0.001$); $0/11$ opaque stems match 201 1990s Greyhound (Wildwood FL = \texttt{WWD}), UB-92, HCFA-1500, Missouri \texttt{MC+}, or POS codes (sole match = \texttt{D-W-m/Y}). Official June 1999 Missouri DOR tax tables \citep{modor1999} miss \$99.84 across all six Missouri rates; Bi-State rosters expose routes \#35 and \#71 as post-2001 numbers (\#32 and \#41 in 1999; $0/10$ hub routes appear, $P = 0.6021$). St.\ Louis--Orlando Interstate corridors hit $1/8$ (\texttt{75} alone, $p = 0.350$--$0.508$; local highways $0/10$), and under NANPA $2/3$ three-digit integers (\texttt{194, 175}) are illegal phone exchanges ($0/3$ ZIP-3 hits). By contrast, structured pocket-ledger numerics are positive: strictly increasing \texttt{P1 L09--11} (\texttt{71, 74, 75}, $p = 5.92 \times 10^{-4}$), 14/14 (100.0\%) pre-noun quantifiers (\texttt{NUM + STEM}; within-line perm $p = 0.00220$, global $p = 0.02590$), and Box-3 numeric packing ($4/4$ vs.\ $1/27$, Fisher $p = 1.59 \times 10^{-4}$; 28-window scan-adjusted $p = 0.01120$).
+\item \textbf{Steganography, covert channels, and per-line cipher needles:} Positional extracts ($p \ge 0.508$), Benford's law ($p = 0.246$), modular residues ($\text{Bonf-25} = 1.000$), and 18 Baconian/Baudot sweeps ($\text{Bonf-18} = 0.810$) are null. Exhaustive acrostic and telestich streams (line/token/stem edges) yield zero $L \ge 5$ English words and zero Caesar/Vigen\`{e}re ($k = 1\text{..}12$) solutions; token-length and parity sequences are \texttt{CTW}-incompressible ($D = 1\text{..}6$); and conditioning the 93-glyph case channel (\texttt{n/N, m/M, v/V}) on McCormick's grammatical rules leaves at most $46.40\text{ bits}$ ($5.80\text{ B}$; $32.73\text{ b} = 4.09\text{ B}$ with sitting/overwrite conditioning; $679/760 = 89.3\%$ zero-bit positions; Figure~\ref{fig:r50}D). An exhaustive 31-line / 6-box out-of-sample anomaly scan against 10,000 simulated lines finds $0/31$ Bonferroni/BH-FDR outliers and $0/31$ lines above $z_{H_1} = +1.5$, ruling out a hidden 1-line cipher needle (Figure~\ref{fig:r50}D).
+\item \textbf{Multi-word phrase islands and run-on compounds:} A zero-leakage Viterbi scanner across $k = 2\text{..}4$-token windows separates held-out ear-spelled English from 1,000 generative nulls at $\text{ROC-AUC} = 1.0000$ and ranks a single planted 3-word phrase \#1 74\% of the time. On McCormick's 151 pure non-code windows, $0/151$ survive $\text{FDR } q < 0.20$, cross-word coherence sits $-1.43\sigma$ to $-1.83\sigma$ below null ($p = 0.927$--$0.975$), and all 17 human-spotted phrases fall in noise ($q = 0.749$--$0.844$; Figure~\ref{fig:nist}C). A blind compound-splitting decoder ($\text{Group ROC-AUC} = 0.9997$ [$n = 6$] / $1.0000$ [$n = 24$]) yields $0/6$ OOV monsters ($z = +0.22$) and $0/23$ remaining $L \ge 6$ tokens at $p < 0.05$ (sole hit = known Tier-1 \texttt{L07 GDDmnSE}, $p = 0.0030$).
+\end{itemize}
+
+\subsection{Orthographic Micro-Grammar, Sub-Lexical Phonotactics, and Anti-Gemination}
+\label{sec:res-grammar}
+
+Instead of an encryption key, the notes obey five sharp orthographic and motor regularities (Figure~\ref{fig:phys}D and Supplementary Figure~S5):
+
+\begin{enumerate}
+\item \textbf{Complementary \texttt{n}/\texttt{N} split and detached \texttt{n-} clitic:} Magnification identifies \citet{gessler2011}'s tilde-like mark as lowercase cursive \texttt{n}. Excluding final \texttt{-E}, uppercase \texttt{N} pairs with vowels (19~\texttt{N} / 6~\texttt{n}) while lowercase \texttt{n} precedes consonants or stands bare (8~\texttt{N} / 58~\texttt{n}, Fisher $p = 1.08 \times 10^{-8}$; $p = 1.89 \times 10^{-5}$ outside stamps), with $7/19$ (36.8\%) pre-consonantal \texttt{n-} types preceding bilabials \texttt{M, P, B} (vs.\ 0.00\% in \texttt{common\_3k}, 1.3\% \texttt{en-US.dic}, $p = 2.76 \times 10^{-9}$). Across 251 \texttt{P1} gaps, post-clitic \texttt{n-} sits $+11.0\text{ px}$ from its host consonant---matching inter-word spaces ($+12.0\text{ px}$) and nearly doubling intra-stem gaps ($+6.0\text{ px}, p = 8.64 \times 10^{-7}$)---with $0/55$ (0.0\%) ink touches vs.\ 15.4\% in \texttt{W-L-D} ($9.27\times$ vs.\ \texttt{n-C-B-E}).
+\item \textbf{Near-invariant \texttt{m}, looped-knot \texttt{R}, and 24-letter allograph completeness:} Lowercase \texttt{m} accounts for $28/31$ (90.3\%) of \texttt{M/m} glyphs ($3/31$ uppercase \texttt{M}, $2/3$ on overwrite sites; $28/29 = 96.6\%$ clean) vs.\ $27/91$ (29.7\%) uppercase \texttt{N} ($p < 10^{-4}$). Formulaic \texttt{R}-stamps use a looped-knot \texttt{R} $16/19$ (84.2\%) times post-broadcast vs.\ $15/51$ (29.4\%) elsewhere ($p = 7.80 \times 10^{-5}$). An exhaustive 24-letter 2D allograph atlas across 607 scrubbed glyphs (Supplementary Figure~S5D) indicates that only \texttt{N/n} and \texttt{R} ($\#1$ blind GMM $\Delta\text{BIC} = +13.99$) obey linguistic/stamp splits surviving Bonferroni; \texttt{S} narrows in Sitting~2 via lateral packing ($p = 0.1007$ NS), \texttt{P} is context-free bimodal ($p = 1.000$), \texttt{T/t} fails Bonferroni, and 17 letters (incl.\ \texttt{E}) are unimodal.
+\item \textbf{Coda biases, adult basic-literacy markers, and the \texttt{\{O, U\}} paradox:} Non-code \texttt{-E/-SE} stems end in \texttt{\{R, L\}} $37/81$ (45.7\%) vs.\ 21.2\% in \texttt{common\_3k} ($p = 7.91 \times 10^{-7}$; \texttt{-B} 4.9\% vs.\ 0.4\%, $p = 3.87 \times 10^{-4}$). Non-code $K/(K+C)$ hits $9/22$ (40.9\%) vs.\ 10.5\% prose ($p = 0.00021$), matching adult basic-literacy regularization \citep{worthy1996}; $\texttt{Y} = 0/370$, pre-\texttt{-SE} $\texttt{S} = 0/65$ ($p = 0.0197$), and $121/134$ (90.3\%) of \texttt{E}s are final. Rounded back vowels \texttt{\{O, U\}} form $26/38$ (68.4\%) of internal vowels ($p = 0.00031$; Supplementary Figure~S3B): word-initial onsets are enriched $3.28\times$ ($p = 0.00030$), whereas medial \texttt{\{A, I, O, U\}} holds $5/6$ (83.3\%) OOV neologisms ($\text{OR} = 14.07, p = 0.00810$) with zero semantic lift under a vowel-free oracle ($p = 0.230$), acting as visual word-shaping filler.
+\item \textbf{Dual-track sonority, initial-salience truncation, and spoken-length deconvolution:} Under \citet{clements1990}'s Sonority Sequencing Principle (Supplementary Figure~S5C), opaque stems ($n = 78$) match disemvoweled English across 14/14 metrics ($p \ge 0.058$) and beat shuffled consonants on rising onsets ($p = 0.0260$) and liquid codas ($p = 0.0040$--$0.0100$), whereas $4/6$ stamp families violate vocal-tract legality (illegal surface $C_2$ 63.6\% vs.\ 26.8\%, $p = 2.20 \times 10^{-5}$). Stripped frequencies track disemvoweled English ($r = +0.856, p = 0.0001$) with zero stroke-economy bias ($r = +0.01$; Poisson $P(\texttt{J}=0, \texttt{Q}=0) = 12.6\%$; Figure~\ref{fig:r50}B). Suffixed stems show a sharp initial-salience and right-edge truncation funnel ($H(\text{pos}=1) = 3.937 \to 3.077\text{ b}$ before \texttt{-SE/-E}, 74.1\% \texttt{\{R, N, L, T\}}) persisting even inside strictly opaque Tier-5 stems alone ($r(R_{\text{fin}}, E_{\text{med}}) = +0.852$--$+0.872$, $\Delta r_{\text{diag}} = +0.288$--$+0.309$; Figure~\ref{fig:r50}A), paired with 11 idiosyncratic cross-page consonant grooves (e.g., \texttt{MK} $47\times$) compressing Tier-5 bigrams by $-27.2\%$ (68 unique bigrams across 78 stems, $z = -5.37$). Verified multi-letter anchors conserve $28/28$ (100\%) consonants and 90.9\% of surface length, while Bayesian length deconvolution favors conversational spoken words ($4.16$--$4.81\text{ ch}$) over Latinate lexicons by $> 623\text{ nats}$ (Figure~\ref{fig:r50}B). Across 171 near-twin consonant pairs, voicing minimal pairs ($p = 0.8853$) and visual slips ($p = 0.4480$) are null, while unconditioned \texttt{common\_3k} correlation ($r = +0.3604$) attenuates to marginal non-significance once unigram frequencies are controlled (partial Mantel $r = +0.2214, p = 0.0574$).
+\item \textbf{Orthographic anti-gemination, OCP-Place dissociation, and overwrites:} Audit confirms $\texttt{J} = 0$ (\texttt{L25 nCUTCTRS}/\texttt{L24 NUnUTRE} pixel-falsify \texttt{CJJCTRS}/\texttt{NN}) and only $4/587$ (0.68\%) adjacent letter doubles (\texttt{PP/DD} exclusively, $0/587$ \texttt{EE, SS, TT, LL, RR, NN}; Figure~\ref{fig:r39}A)---$13.2\times$ below i.i.d.\ $\text{IC} = 8.99\%$ ($p = 4.75 \times 10^{-19}$), $10.6\times$ below disemvoweled English ($p = 1.67 \times 10^{-14}$), and $4.3\times$ below real semi-literate AAVE ($p = 1.77 \times 10^{-4}$), with $4/4$ inside $L \ge 6$ alpha tokens ($p = 0.00145$, $N = 173$) and pixel-verified $+4$ to $+13\text{ px}$ gaps. Testing \citet{frisch2004}'s OCP-Place gradient on the 14-consonant inventory (Figure~\ref{fig:r45}B) isolates the mechanism: contiguous identical consonants collapse ($C_1 = C_2$ $O/E = 0.148$), whereas vowel-separated repeats ($C_1 V^+ C_1$ $O/E = 1.000$) and non-identical homorganic pairs ($C_1 \ne C_2$ Labial/Coronal/Dorsal $O/E = 1.024$--$1.027$) are null---establishing a purely orthographic identical-letter anti-repetition rule matching \citet{ferreiro1982}'s ``minimum variety'' constraint in emergent writing \citep[cf.][]{treiman1993,puranik2011}. Independently, 20 overwritten glyph sites (19 tokens; $2.12\times$ ink area, $p = 3.81 \times 10^{-6}$; Supplementary Figure~S8A) cluster at token-initial positions ($11/19 = 57.9\%$, MC $p = 0.0014$; line-initial NS $p = 0.3885$), optically crowded neighborhoods ($p = 0.0039$), and skip-1 visual echoes ($p = 0.0017$), with exact nulls for entropy, mode, stamps, and sitting ($p \ge 0.404$).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_physical_forensics_panel.png}
+\caption{Physical forensics on $Q = 6.67$ public-domain FBI masters: (A) \texttt{L27} vertical squeeze valley; (B) NIST SD19 human-writer parity ($13/13$ strict-upper letters, $p = 2.44 \times 10^{-4}$, $\text{AUC} = 0.981$) and physical ink-contact dissociation ($9.27\times, p = 0.0399$); (C) vector schematic of broadcast-recovered readings (\texttt{L20 n-mRSE}, \texttt{L22 WSRE|BRnSE}, \texttt{L23 175 RtRSE}, \texttt{L10 ONS[D]E 74 nCBE}) over the FBI scan (CNN/Fox~5 broadcasts cited by Internet Archive URL only); (D) detached \texttt{n-} clitic spacing.}
+\label{fig:phys}
+\end{figure}
+
+\subsection{Physical Layout, Static 2D Forensics, Single-Hand Unity, and Cross-Modal Stylometry}
+\label{sec:res-phys}
+
+Within ANSI/ASB 070-22 photocopy limits, physical, numeral, morphological, and stylometric evidence converges on a single-author multi-sitting record:
+
+\begin{itemize}
+\item \textbf{Paper stocks, sittings, vertical rhythm, and margin flow:} \texttt{P1} carries dual vertical rules ($\text{span} = 1{,}005\text{ px}, 0/13$ crossings, $0/30$ wraps), wide-rule pitch calibrating at $51.344\text{ px} = 149.36\text{ DPI}$ ($-0.42\%$; $\text{CV} = 4.82\%$), and a 1-line bold pulse on \texttt{P1 L08} ($p = 3.70 \times 10^{-5}, \text{BOCPD} = 0.969$). Unruled \texttt{NOTES} exhibits $3.3\times$--$4.0\times$ higher pitch CV (Levene $p = 0.0051$), tighter clearances ($6/16 \le 8\text{ px}, p = 0.0237$), zero right-quarter crowding ($p \ge 0.128$), and sitting-locked baseline flips (ANOVA $F = 31.84, p = 0.0001$; exhaustive $\#1/136$ changepoint, $p = 0.0074$; Figure~\ref{fig:r39}C), where five static 2D features select $K^* = 3$ sittings at \texttt{[L18|L19, L26|L27]} ($\Delta\text{BIC} = -37.35, p = 0.00020$). Vertical rhythm separates laterally packed yet vertically relaxed Sitting~2 ($51.75\text{ px}$) from vertically compressed Sitting~3 ($35.17\text{ px}$, 55.4\% fill; Figure~\ref{fig:r50}C). Macro-geometric accommodation holds without crossing-order assumptions: \texttt{L27} shrinks to $13.0\text{ px}$ between \texttt{L26} ($24.0\text{ px}, p = 1.37 \times 10^{-7}$) and \texttt{L28} ($20.0\text{ px}, p = 1.10 \times 10^{-5}$; Figure~\ref{fig:phys}A), and Box~3's right wall tracks line ends ($r = +0.9738, p = 0.0051$; Figure~\ref{fig:layout}B). Horizontal slot $x$-centroids show left-margin alignment (\texttt{P1 L09--11} `\texttt{(}' $\text{SD} = 4.16\text{ px}$; Box~3 $p = 0.0057$) while falsifying columnar tabbing (Box-3 constant $13.50 \pm 1.73\text{ px}$ gap yields $\text{Corr}(w_1, x_{0,2}) = +0.9993, p = 0.0007$; Supplementary Figure~S8D). Sheet ordering remains indeterminate on text ($p = 0.786$) and ink ($p \ge 0.148$).
+\item \textbf{Punctuation TOST, static-2D duress-null, and lag priming:} Static 2D stroke widths of parentheses (TOST $p = 0.0155$) and hyphens ($p = 0.0062$) match same-line letters, alongside honest $5/5$ box-wall thinning ($-0.51$ to $-0.86\text{ px}$) and $12/14$ taller opening parentheses ($H_L/H_R = 1.196, p = 0.0021$; Figure~\ref{fig:r50}C). Across 646 clean glyphs and 430 intra-word gaps, a 5-metric Static 2D Execution Stability Index refutes tremor/duress folklore: normalized roughness ($R_{\text{norm}}$ TOST $p = 1.07 \times 10^{-5}$), template consistency ($S_{\text{ANI}}$ TOST $p = 0.0265$), and stroke-width CV (TOST $p = 1.32 \times 10^{-3}$) show cross-sitting equivalence with zero fatigue ($p = 0.59$--$0.998$; Figure~\ref{fig:r45}C). Within sittings, identical uppercase letters show smooth occurrence-lag priming (same-line $\text{lag} = 1$ $S_{\text{ANI}}$ $0.4385 \to 0.3352$ cross-sheet; $z = +4.72, p = 0.0001$ vs.\ $0/17$ runs nulls; Figure~\ref{fig:r45}D).
+\item \textbf{35-digit forensic numeral atlas:} Across 16 numeric tokens, all 35 canonical digits contain zero occurrences of `\texttt{0}', exhibit strong within-digit template consistency across 59 same-digit vs.\ 536 cross-digit pairs ($z = +10.30, p = 0.00010$), and match 160 same-line letters in ink contrast ($\Delta I = +2.0 \pm 4.3$, excl.\ \texttt{L23 [3/8]6}) with natural tall/narrow numeric proportioning ($+4.40\text{ px}$ taller, $W/H = 0.692$ vs.\ $0.974, p = 0.0001$). Pixel geometry resolves three ambiguities: \texttt{L26 [2/Z]UNE} ranks $\#1/9$ against McCormick's own `\texttt{2}' class ($S_{\text{ISO}} = +0.4668$, favoring \texttt{2UNE}); \texttt{L23 [3/8]6} is confirmed as a multi-pass `\texttt{3}'/`\texttt{8}' overwrite ($+2.92\text{ px}$ thicker); and adaptive segmentation resolves smudge-zone \texttt{L23 175} (\texttt{1} $S_{\text{ISO}} = +0.526$).
+\item \textbf{NIST SD19 single-hand unity and pure-text stylometry:} Against 8 adult NIST SD19 writers at 150-DPI parity (Table~\ref{tab:nist}; Figure~\ref{fig:nist}A), \texttt{P1} and \texttt{NOTES} show single-hand unity across $13/13$ strict-upper letters (sign $p = 2.44 \times 10^{-4}$, Wilcoxon $p = 0.00024$, $8/8$ writers $\text{AUC} = 0.981$). Independently of pixels, pure-text authorship verification replicates single-author unity across all 27/27 metric $\times$ feature $\times$ regime combinations: Evert et al.'s (2017) Cosine Delta and Burrows's (2002) Delta rank \texttt{P1}$\leftrightarrow$\texttt{NOTES} \textbf{\#1 / 39} against 19 historical writers on raw character 1--4-grams ($\Delta_C = 0.139$--$0.221$ vs.\ $0.760$--$0.876, z = -7.61$ to $-12.15$), on stamp- and affix-free disemvoweled consonants ($\Delta_C = 0.427$--$0.650, z = -4.55$ to $-5.60$), AND under zero-leakage standardization fitted exclusively on the 19 historical writers using \textbf{strict consonant bigrams alone} ($n = 2, M = 80$: $\Delta_C = 0.5128$ vs.\ $0.7649, z = -3.56$, Burrows $\Delta_B = 0.6893, z = -3.70$, ranking \textbf{\#1 / 39} and \textbf{\#1 / 106} against all 105 Freedmen's Bureau different-author pairs; $M = 150$: $z = -4.57$, still \#1 / 106). External authorship by McCormick remains Inconclusive pending known exemplars.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Independent letter-level handwriting unity against $N = 8$ adult all-caps NIST SD19 writers at 150-DPI parity.}
+\label{tab:nist}
+\small
+\begin{tabular}{@{}lcccr@{}}
+\toprule
+\textbf{Comparison (13 Strict-Upper Letters)} & \textbf{Mean $S_{\text{ISO}}$} & \textbf{Mean $S_{\text{ANI}}$} & \textbf{Sign / Writers} & \textbf{Exact $p$} \\
+\midrule
+McCormick \texttt{P1} $\leftrightarrow$ \texttt{NOTES} & $+0.515$ & $+0.630$ & $13/13$ letters & $2.44 \times 10^{-4}$ \\
+McCormick $\leftrightarrow$ NIST SD19 ($N = 8$) & $+0.341$ & $+0.453$ & $8/8$ writers & $0.0078$ \\
+Within-NIST same-writer (8 writers) & $+0.546$ & $+0.665$ & $\text{AUC} = 0.981$ & Wilcoxon $0.00024$ \\
+Between-NIST different-writer (28 pairs) & $+0.382$ & $+0.491$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig5_punctuation_layout_mdl.png}
+\caption{Structural layout, punctuation coupling ($14/14$ balanced parentheses locked to \texttt{\{nCBE, InG, *XL\}}, $\text{OR} = 20.74, p = 1.18 \times 10^{-6}$), Box-3 border tracking ($r = +0.974$), and lossless \texttt{M4} MDL compression closure.}
+\label{fig:layout}
+\end{figure}
+
+\subsection{World-Cryptogram Morphospace, Real Semi-Literate AAVE Calibration, and Two-Regime Scaling}
+\label{sec:res-morpho}
+
+In an 8-feature world-cryptogram PCA (83.3\% 2D variance; Figure~\ref{fig:pca}), McCormick sits far from \emph{Zodiac Z340} \citep[$6.122, \cos = -0.646$;][]{oranchak2024}, \emph{Copiale} \citep[$3.158$;][]{knight2011}, and \emph{Voynich} \texttt{ZL3b} \citep[$3.124$;][]{reddy2011,bowern2021}, closest to English-phonotactic pseudo-lexical \texttt{G14\_wordshaped} ($0.868, \cos = +0.961$). Scrubbing \texttt{-E/-SE/n-} raises conditional entropy $H_2$ by $+0.418$--$0.456\text{ b}$ (crossing \citealp{lindemann2020}'s 294-language floor of $2.77\text{ b}$ vs.\ \emph{Voynich} $2.23\text{ b}$), moving McCormick within $0.97$ PCA units of English Character Markov-2.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_world_cryptograms_pca.png}
+\caption{Eight-feature world-cryptogram PCA morphospace (83.3\% 2D variance) contrasting \texttt{P1+NOTES} against historical cryptograms (\emph{Voynich} $3.124$, \emph{Copiale} $3.158$, \emph{Zodiac Z340} $6.122$) and showing the affix-scrubbing shift toward English Character Markov-2 ($0.97$ PCA units).}
+\label{fig:pca}
+\end{figure}
+
+In 17-constraint ABC (73,700 corpora; Supplementary Figure~S1B), \texttt{G14\_wordshaped} wins 97.8\%--98.5\% posterior (Euclidean $\text{BF} = 81.4\times$--$106.8\times$; Mahalanobis $15\times$--$22\times$), while noisy-slip English ($\delta = 0.44$) fails \texttt{BigramLL} at $+6.11\sigma$. Against four synthetic genres (Supplementary Figure~S3C), McCormick shows opposite-sign inversions ($9.7\sigma$--$32.2\sigma$): $H_{\text{KN2}} \to H_{\text{KN4}}$ spikes ($4.77 \to 7.42$) and stripping \texttt{-SE/-E} drops vowels ($23.7\% \to 9.6\%$) while real genres rise. Benchmarking directly against the $N = 15$ Freedmen's Bureau semi-literate AAVE corpus (Supplementary Figure~S8B) confirms this gulf on real writers: McCormick sits outside all 15/15 writers on 10/10 features ($0/15$ overlap, sign $p = 6.10 \times 10^{-5}$), with $V_{\text{nt}} = 9.61\%$ vs.\ AAVE median $39.72\%$ ($z = -25.77\sigma$), misspelled $L \ge 3$ tokens $113/153$ (73.9\%) vowelless vs.\ $10/653$ (1.53\%) in real AAVE ($\text{OR} = 181.6, p = 2.98 \times 10^{-90}$), and $D_M = 28.40$--$29.08$ vs.\ $2.10$--$3.72$, while affix-scrubbing drops McCormick's distance to real AAVE from $3.748$ to $0.636$. Paired with modern ABE spelling studies \citep{worthy1996,greenberg1997,greenberg2002,dietrich2001,thompkins2003,tighe2015,vagvolgyi2016} and 12-criterion taxonomic calibration against four diplomatic pocket diaries, \emph{Hamptonese}, \emph{Voynich}, \emph{Rohonc}, \emph{Dorabella}, and \citet{osser1973} glossolalia ($M_E$ $12/12, \text{Euc}_{10} = 1.472$), non-circular out-of-sample predictive validation is provided by 10-scalar $M_E^*$-10 passing $15/17$ (88.2\%) strictly emergent signatures on both full PPC and cross-page Fold~1 (\texttt{P1}$\to$\texttt{NOTES}; Figure~\ref{fig:r39}B).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig13_geminates_curvature_and_out_of_sample.png}
+\caption{Orthographic, out-of-sample, and physical synthesis: (A) $13.2\times$ geminate suppression ($4/587 = 0.68\%$) vs.\ 10 baselines and pixel verification of \texttt{PP/DD}; (B) cross-page $M_E^*$-10 validation across 17 emergent signatures ($15/17$ Full and Fold~1); (C) unruled \texttt{NOTES} static 2D baseline tilt flips ($F = 31.84$, $\#1/136$ changepoint $p = 0.0074$); (D) 171-pair phonotactic comparison (partial Mantel $r = +0.221, p = 0.0574$) and \citet{sellke2001} calibrated Bayes-factor upper bounds.}
+\label{fig:r39}
+\end{figure}
+
+Lossless compression, blind segmentation, and matched-length scaling close the generative structure:
+\begin{itemize}
+\item \textbf{Lossless MDL, minimax CTW, and blind morpheme recovery:} Zero-fitted-stem \texttt{M4} (Figure~\ref{fig:layout}C) encodes the 982-character stream in $3{,}269.0\text{ b}$ ($3.329\text{ b/ch}$), beating \texttt{zlib} by $-675.0$ to $-701.3\text{ b}$ ($-17.1\%$) and optimal BPE-MDL ($k^* = 21$) by $-297.2\text{ b}$; adding a 1-character tilt (\texttt{M4+}) closes 10/10 metrics ($p = 0.136$--$0.743$), and a 5-mechanism model reproduces 13/13 flagships within $\pm 1.34\sigma$ while every knockout breaks its targets ($2.85\sigma$--$9.92\sigma$). Exact $\text{CTW}(6)$ \citep{willems1995} matches \texttt{M4+} directly (Full $3.281\text{ b/ch}, z = +0.80$; Non-\texttt{CORE\_6} $3.652\text{ b/ch}, z = -0.17$; $0.0\text{ b}$ stripped depth-4..6 gain; Supplementary Figure~S5B), and bias-corrected $I(d)$ \citep{lin2017} decays exponentially ($R^2 = 0.9598$; zero tail $d \ge 5, p = 0.116$) while blindly recovering \emph{Zodiac Z340}'s $d = 19$ knight's-move stride ($z = +4.46, p = 0.0020$; Supplementary Figure~S6A). Independently, 100\% blind 2-part MDL recovers 11/11 spaced and 8/8 unspaced grammar units (100\% precision; \citealp{harris1955} $+1.421\text{ b}$ boundary jump), while 5-bucket bit-budgeting places $397/760$ (52.24\%) of letters in structural/affix shells (76.6\% redundancy), exposing a Mode~A$\to$B affix-shell inversion ($16.4\% \to 28.0\%, p = 0.0149$) and $4.0\times$ Signal/Shell climb across sittings (Figure~\ref{fig:r45}A--B).
+\item \textbf{Two-regime Zipf--Mandelbrot and Chao1 scaling:} Against 1,000 length-matched contiguous windows across all 19 historical writers, \texttt{CORE\_6} stamps at full length ($N = 187$) camouflage the Zipf head to mimic normal prose (top-6 share $24.1\%$ vs.\ $22.4\% \pm 3.6\%, z = +0.47$), even as types ($V = 142, \text{TTR} = 0.759$), hapax share ($V_1/V = 91.5\%$), Good--Turing unseen mass ($P_0 = 69.5\%$), and Chao1 richness ($S_{\text{Chao1}} = 1{,}349.1$) already exceed 19/19 writers. Stripping \texttt{CORE\_6} ($N = 132$) halves top-6 share ($11.4\%$, below 19/19 writers, $z = -3.23, p = 0.0010$), collapses Zipf slope ($\alpha = 0.553 \to 0.230$, Zipf--Mandelbrot $\alpha = 0.196$), and drives open-vocabulary metrics far beyond every historical writer ($V = 121, \text{TTR} = 0.917, z = +3.90$; $V_1/V = 93.4\%, z = +2.80$; $P_0 = 85.6\%$; $S_{\text{Chao1}} = 1{,}033.1$; Heaps $\beta = 0.964$). $M_E^*$-10 matches all 20/20 scaling metrics within $|z| \le 1.09$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig14_bitbudget_stability_morphemes_and_priming.png}
+\caption{Information budget, blind grammar discovery, and execution stability: (A) 5-bucket bit-budget (52.24\% shell, Mode~A$\to$B affix inversion $p = 0.0149$, $4.0\times$ Signal/Shell climb); (B) blind MDL morpheme recovery (11/11 spaced, 8/8 unspaced, \citealp{harris1955} $+1.421\text{ b}$) and orthographic anti-gemination vs.\ OCP-Place null (\citealp{frisch2004,ferreiro1982}); (C) static 2D cross-sitting execution stability / geometric duress-null ($n = 646$ glyphs, TOST $R_{\text{norm}}\ p = 1.07 \times 10^{-5}$); (D) within-sitting lag priming ($S_{\text{ANI}}\ z = +4.72, p = 0.0001$) and parallel-triad copy-mutate anatomy.}
+\label{fig:r45}
+\end{figure}
+
+\subsection{Operator Grammar, Temporal Burstiness, Parallel Triads, and the \texttt{P1 L09--L13} Audit}
+\label{sec:res-syntax}
+
+A text-only 3-class HMM recovers physical Mode~B (\texttt{L19--L26}) vs.\ Mode~A at 93.5\% accuracy ($\kappa = 0.844, p = 5.70 \times 10^{-6}$; Supplementary Figure~S1A), corroborated by blind Fiedler $v_2$ spectral partitioning (87.2\%, $Q = 0.6734, z = +40.75\sigma$; 13/13 directed character triads inside rewiring nulls, \citealp{milo2002}; Supplementary Figure~S6C). Cross-page fuzzy-root testing falsifies a hidden cross-sitting diary lexicon ($11/11$ metrics $p \ge 0.073$) while isolating one 5-consonant cross-page root: \texttt{RCmSP} (\texttt{P1 L12 nRCmSP} $\leftrightarrow$ \texttt{NOTES L17 XLRCmSP}, $p = 0.00240$; Figure~\ref{fig:nist}B), completing \texttt{CORE\_6} ($55/174 = 31.6\%$ alpha tokens; $5/6$ non-\texttt{RCBRn*} families $47/47 = 100\%$ Mode-A locked, $p = 4.53 \times 10^{-7}$). Within lines, operators obey a right-anchored finite-state Markov syntax ($8 \times 8$ \texttt{BOS/EOS} $\text{MI} = 0.4126\text{ b}, z = +7.62, p = 0.00010$): lines open with content ($29/31 = 93.5\%, p = 0.00090$), transition \texttt{WLD*}$\to$\texttt{nCBE*} ($8/13 = 61.5\%, \text{PMI} = +2.11\text{ b}, p = 0.00010$), and end on \texttt{nCBE*} (\texttt{EOS} $= 9/18, p = 0.00050$) or \texttt{XL*} (\texttt{EOS} $= 5/8, p = 0.00290$; \texttt{XL*}$\to$\texttt{OTHER} $= 0/8$). Initials \emph{R.C.M.\ Sp[arks]} for \texttt{RCmSP} remain an unproven post-hoc lead.
+
+Three clause-generation dynamics clarify how lines are composed:
+\begin{enumerate}
+\item \textbf{Temporal burstiness dissociation:} Applying the Goh--Barab\'{a}si burstiness index $B = (\sigma - \mu)/(\sigma + \mu)$ and finite-sample $B_n$ separates structural framing from episodic repeats. On the full 187-token stream, pooled \texttt{CORE\_6} looks bursty ($B = +0.145, p = 0.0006$) solely because Mode~B inserts a 48-token lull. Within Mode~A ($N = 143$), \texttt{nCBE*} flips strongly negative ($B = -0.275, B_n = -0.301, p = 0.0233$), acting as a regular clause metronome with refractory avoidance of $\text{lag} = 1$ ($4.0\%$ vs.\ $9.1\%$) and concentration in $\text{lag} = 2\text{..}5$. Conversely, exact repeated non-stamp tokens exhibit a $28.6\times$ immediate $\text{lag} = 1$ recency spike ($2/7 = 28.6\%$: \texttt{L20 TRSE TRSE}, \texttt{L22 PTE 2PTE}, $p = 0.0020$) followed by 0\% repeats across $\text{lag} = 2\text{..}10$.
+\item \textbf{Contrasting-slot mutation and parallel-triad copying:} Adjacent $\text{ed} = 1$ stem variations cluster in Mode~A ($\text{Lag1\_ed } z = +4.74, p = 0.0005$; Supplementary Figure~S2B) with lower articulatory similarity than chance ($\text{Feat\_Sim} = 0.56$ vs.\ $1.11, p = 0.0372$), indicating deliberate contrasting-consonant slot variation. Across five recurring multi-token motifs (\texttt{P1 L09--L11}, \texttt{P1 L03}$\leftrightarrow$\texttt{L13} \texttt{T\_*\_XL} [$3/4, p = 0.00422$], \texttt{P1 L04} adjacent \texttt{PP} mirror [$2/187, p = 0.01070$], \texttt{RCmSP}, and \texttt{NOTES L15/L20} hyphenated chains), \texttt{P1 L09--L11} ranks $\#1/4{,}495$ across all 3-line triples (exact $p = 0.000222, z = +8.11$). While \texttt{P1} line copying is localized to \texttt{L09--L11} (other \texttt{P1} pairs $p = 0.119$ NS), within-line adjacent non-stamp token copy-mutate is corpus-wide across 69 pairs ($z = +3.69, p = 0.00040$; affix-stripped $p = 0.04220$; Figure~\ref{fig:r45}D).
+\item \textbf{Multi-hypothesis audit of \texttt{P1 L09--L13}:} Testing six competing readings of the iconic bottom block of \texttt{P1} (29 tokens: \texttt{FLRSE/CDnSE/PRTSE PRSE ONDE/ONSDE/ONREDE 71/74/75 nCBE}, \texttt{L12}, and \texttt{L13 194 WLD'S}) separates established mechanics from speculation. Ordinal readings (\emph{first/second/third}: consonant-skeleton Levenshtein $= 9$), Orlando/Florida narratives (\texttt{ONDE/ONSDE/ONREDE} vs.\ \texttt{ORLANDO}: raw $\text{lev} = 4, 5, 5$), and arithmetic/vital tallies ($71 + 74 + 75 = 220 \ne 194$; pairwise sums $\ne 194$) fail quantitatively. Spatial glosses (\emph{on the / on side / on red}) remain strictly underdetermined because Slot~3 admits $> 4.87 \times 10^6$ everyday triple combinations. What holds with certainty is a 5-slot progressive template-insertion engine (\texttt{ONDE}$\to$\texttt{ON[S]DE}$\to$\texttt{ON[RE]DE} with \texttt{71 < 74 < 75} and locked \texttt{PRSE}/\texttt{nCBE}).
+\end{enumerate}
+
+\subsection{Decipherment Ceiling, Bayesian Synthesis, Pocket Diary Architecture, and Pre-Registered \texttt{Q3} Protocol}
+\label{sec:res-synthesis}
+
+Bigram HMM unicity (344--597~b; 4--13 pages for $\text{BF} > 100$) and per-token entropy (Supplementary Figure~S2A) quantify the stranger-decoding wall. Across 109 non-code tokens, only $4/109$ (3.7\%) reach Tier-1 ($H_i < 1.5\text{ b}$), $88/109$ (80.7\%) exceed $3.0\text{ b}$, and 6 are zero-match OOV neologisms (\texttt{nTOSNENTXSE, vRGLSnE, NOPFSE, mUNSAISTEN, nTSRCROnE, mUNDDLSE}), totaling 453--497 irreducible bits. Under a uniform channel-weighted prior across all 187 unified tokens, 80 opaque stems average $5.57$--$5.86\text{ b}$ ($\text{All93} = 479.0\text{ b}$ [\texttt{3K}] / $795.5\text{ b}$ [\texttt{en-US}]), imposing a Shannon/Fano error floor $P_e \ge 88.0\%$ (\texttt{3K}) / $\ge 95.9\%$ (\texttt{en-US}) and exact-inversion ceiling $\le 10^{-61.7}$. Under a strict 5-tier epistemic audit, $146/187$ (78.1\%) tokens are structurally opaque or non-semantic (55 stamps + 91 Tier-5 opaque; 22 Tier-1, 6 Tier-2, 13 borderline Tier-4), and scanning all 91 Tier-5 tokens against a 658-term 1999 St.\ Louis gazetteer yields $0/40$ $L \ge 3$ hits ($p = 1.0000$).
+
+\citet{wood2010}'s 7-observable Bayesian Synthetic Likelihood (18,000 corpora; Supplementary Figure~S3D) bounds English semantics to median 2.2\%--3.0\% (95\% UB $\le 8.5\%$--$12.8\%$), rejecting $f \ge 50\%$ at conservative $\text{BSL BF} \gg 10^2$--$10^4$. Three impossibility results reinforce this bound (Supplementary Figure~S7A--C): (1) hiding 100\% English in 121 non-stamp types requires ordered codebook entropy $H(K_{\text{ord}}) = 1{,}865\text{ b}$ and unordered $H(K_{\text{set}}) = 1{,}198\text{ b}$ (a \citealp{shannon1949} one-time-pad barrier up to $2.3\text{ b/ch}$ on non-stamps and $1.58\text{ b/ch}$ across $[1.3, 2.2]\text{ b/ch}$ on all 760 letters); (2) exact within-lexeme repeat-spelling fidelity ($0/152$ consonant errors, 95\% UB $\delta_{\text{cons}} \le 1.95\%$) contradicts $0/48$--$50$ cross-page $L \ge 3$ overlap under noisy 100\% English ($\text{BF} = 169\times$--$3{,}050\times$); and (3) a working 32-bit \citet{wayner1992,wayner2009} mimic encoder (100/100 round-trips, $1{,}943.8\text{ b}$) is manually impossible (81 CDF tables / 5,910 ten-digit ops; 100/100 fatal desync on a 1-character slip, $\text{BER} = 49.9\%$).
+
+Integrating 10 maximally independent observables under \citet{sellke2001} calibrated Bayes-factor upper bounds (exact $O_5 = 0.00030$; \citealp{gunel1974} $O_5$ $\text{BF}_{10} = 398.8\times$--$1{,}461.4\times$ domain, $4.57\times$--$5.73\times$ hostile zero-judgment) across $\kappa \in \{1.00, 0.50, 0.25\}$ (Figure~\ref{fig:r39}D), \emph{Schriftgrafik} ($M_D \cup M_E$) decisively defeats steelmanned cipher ($1{,}362.5\times$ at $\kappa = 0.25$), plain English ($1{,}224.2\times$), and foreign ($13{,}265\times$) rivals. On the narrower internal distinction between cued-recall pocket diary $M_E$ and topic-flat \emph{Schriftgrafik} $M_D$, calibrated SBB upper bounds provide strong-to-moderate support ($5{,}702\times / 75.5\times / 8.7\times$; SBB LOO dropping $O_5$: $37.7\times / 6.14\times / 2.48\times$; hostile $54.6\times / 7.39\times / 2.72\times$, hostile LOO $6.29\times / 2.51\times / 1.58\times$; adding orthogonal ledger numerics restores $> 10^4\times$), awaiting decisive confirmation from \texttt{Q3}.
+
+Within that sparse budget, cues are spatially organized (Figure~\ref{fig:nist}B and Supplementary Figure~S4):
+\begin{itemize}
+\item \textbf{Within-box clustering and blind box recovery:} Pre-audited cues ($n = 36$) cluster by physical compartment ($\text{MI} = 0.637\text{ b}, p = 0.00010$--$0.00030$; zero-judgment \texttt{\{NUM, FMT, LEX\}} $p = 0.0135$). Four of five blocks carry direct cues ($23/31 = 74.2\%$ of lines), and the $\uparrow$ arrow links sole cue-free Box~2 to Box~1. Blind text-only segmentation of unruled \texttt{NOTES} automatically recovers McCormick's hand-drawn box boundaries ($K = 4$ $\#6/680, p = 0.00882$; $K = 5$ $\text{TP} = 3/4, F_1 = 75.0\%, \text{ARI} = +0.781, p = 0.00840$).
+\item \textbf{Sitting-3 burst and 10,000-persona St.\ Louis audit:} All three printed formats (\texttt{L28 1n2}, \texttt{L30 1/2}, \texttt{L31 D-W-m/Y}) cluster in the last five lines ($3/5$ vs.\ $0/26, p = 0.00222$) beside \texttt{L30 Hm CRE n mRE} (BJC Home Care Services, 1999; \citealp{bjchomecare1999}) and fractional \texttt{1/2} preceding unrecoverable OOV string \texttt{mUNDDLSE}. Certified June 22--27, 1999 St.\ Louis weather \citep{iem1999} shows typical late-June highs (88--90$^\circ$F; ambient context only). Testing 21 biographical slots (negative control \texttt{WEST ALTON} $= 0$) against 10,000 synthetic 1999 St.\ Louis Black personas (US Census 2010 + \citealp{tzioumis2018}) isolates 3--5 strict anchors (\texttt{ALPNTE, SPRKSE, Hm CRE, BRnSE, RCmSP}: $4.76\times, p = 0.0015$; Disjoint $5.33\times, p = 0.0008$; dropping \texttt{RCM+BARNES} $p = 0.0447$), while exposing look-elsewhere illusions (\texttt{GLSE}$\sim$Gloria 59.5\%, \texttt{LRSTE}$\sim$Forest Park 18.0\%, \texttt{XORL}$\sim$Orlando 11.96\%) and leaving 15/21 entities absent (relaxed matching $p = 0.197$).
+\item \textbf{Cued-recall asymmetry and working-memory chunking:} Author-vs.-stranger retrieval peaks at $f^* = 7.5\%$--$10.0\%$ across all $K \in [10, 200]$ (illustrative weight-conditional 83.9\% replay at $K = 31$; Box~2 $\uparrow$ lift $+49.6$--$50.7\text{ pp}$; Supplementary Figure~S4C). Independently, $14/14$ verbatim parenthesized clauses carry $\le 5$ non-stamp content chunks (Cowan $[3\text{..}5]$ 57.1\% vs.\ 28.1\%, $p = 0.0068$; $\text{CV} = 0.504$--$0.582$ NS) and all 31 lines average $4.03$ content chunks (71.0\% inside Cowan/Miller, $p = 0.0002$), while macro \texttt{NOTES} boxes act as variable-size folders with 100\% mode purity ($p = 0.0221$).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig8_nist_human_control_and_stamps.png}
+\caption{Forensic calibration and multiplicity summary: (A) NIST SD19 single-hand parity ($13/13$ letters, $\text{AUC} = 0.981$); (B) 10,000-persona St.\ Louis biographical control ($3$--$5$ anchors vs.\ look-elsewhere illusions); (C) zero-leakage Viterbi multi-word phrase-island null ($0/151$ at $q < 0.20$); (D) arbitrary-dependence BY-FDR survival.}
+\label{fig:nist}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig15_onset_salience_rhythm_and_stego_closure.png}
+\caption{Capstone sub-lexical, spatial, and covert-channel bounds: (A) Tier-5 initial-salience and right-edge truncation funnel; (B) 90.9\% surface-length conservation, spoken-lexicon Bayesian deconvolution ($> 623\text{ nats}$), and stroke-economy null; (C) static 2D punctuation TOST ($p = 0.0155 / 0.0062$), honest $5/5$ box-wall thinning, $12/14$ taller \texttt{(}, and Sitting~2 vs.\ Sitting~3 vertical rhythm (\texttt{P1} $149.36\text{ DPI}$); (D) steganography collapse ($46.40\text{ b}$ case ceiling, $0/31$ cipher-needle outliers).}
+\label{fig:r50}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of primary quantitative endpoints across all six empirical domains (full suite crosswalk in Online Supplementary Table~S1; $58/70 = 82.9\%$ survive arbitrary-dependence BY-FDR at $m = 170$).}
+\label{tab:summary}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Domain} & \textbf{Diagnostic Observable} & \textbf{Observed Effect} & \textbf{Calibration / $p$} \\
+\midrule
+Cipher / Stego Nulls & Manual, advanced, shorthand \& language sweeps & $z = -3.5$ to $-16.0$; Arabic $5.0\%$ & 100\% ctrl; $p = 0.0041$ \\
+& Viterbi phrases / compound splits / case-stego / outliers & $0/151$; $0/6$ OOV; $\le 46.40\text{ b}$; $0/31$ & $\text{AUC} = 1.000$; $0/31$ FDR \\
+Micro-Grammar & \texttt{n}/\texttt{N} split, labial \texttt{n-}, \& detached spacing & $58/66$; $7/19$; $+11.0\text{ px}$ ($0/55$ touch) & $p \le 8.64 \times 10^{-7}$ \\
+& Geminates vs.\ OCP-Place / dual-track sonority / Tier-5 funnel & $4/587$ ($0.148$ vs.\ $1.024$); $63.6\%$ vs.\ $26.8\%$ & $p = 4.75 \times 10^{-19} / 2.20 \times 10^{-5}$ \\
+Physical / Stylometry & NIST SD19 parity \& zero-leakage bigram stylometry & $13/13$ ($\text{AUC}=0.981$); \#1/106 FSSP & $p = 2.44 \times 10^{-4}$; $z = -3.56$ \\
+& \texttt{NOTES} $K^*=3$ sittings, TOST duress-null, lag-1, 35 digits & $\Delta\text{BIC} = -37.35$; \#1/136; $z = +4.72/+10.30$ & $p \le 0.0074 / 1.07 \times 10^{-5}$ \\
+Morphospace / Scaling & Freedmen's Bureau AAVE ($N=15$) \& blind 2-part MDL & $0/15$ ($V_{\text{nt}}\ 9.6\%$ vs.\ $39.7\%$); $11/11, 8/8$ & $p = 6.10 \times 10^{-5}$; $+1.421\text{ b}$ \\
+& Two-regime Zipf / Chao1 ($N=132$ non-stamp) & Top-6 $11.4\%$ ($<19/19$); $S_{\text{Chao1}} = 1{,}033.1$ & $z = -3.23 / +3.90$; $p = 0.0010$ \\
+Syntax / Triads & Blind 3-class HMM, Fiedler, \texttt{CORE\_6} Markov, burstiness & $93.5\%$; $87.2\%$; $z = +7.62$; $B=-0.275$; \#1/4,495 & $p \le 0.0233 / 0.00022$ \\
+Ceiling / Diary & Fano floor, Wood BSL, box cues, blind \texttt{NOTES} boxes, 10k audit & $P_e \ge 88\%$; $f \le 12.8\%$; $\text{ARI}=+0.781$; $3$--$5$ cues & $p = 0.00010 / 0.0084 / 0.0008$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across 10,000 Monte Carlo draws plus worst-case flips over all 38 uncertain sites (Supplementary Figure~S1C), 12/14 core theorems are bulletproof (100\% survival), 2/14 robust, and 0/14 broken. Under arbitrary-dependence BY-FDR \citep{benjamini2001}, 38/42 (90.5\%) initial endpoints survive at $m = 91$, and across the complete final set of $k = 70$ primary endpoints ($m = 170$; Table~\ref{tab:summary}), \textbf{38/70 (54.3\%)} survive Bonferroni, \textbf{70/70 (100.0\%)} survive BH-FDR $q < 0.05$, and \textbf{58/70 (82.9\%)} survive BY-FDR $q < 0.05$.
+
+Because two pages sit below unicity distance, we pre-register a 60-second 4-trigger Popperian falsification rule (8,000 Monte Carlo runs; Table~\ref{tab:q3}) prior to FOIA release of the 4--5 unseen pages in FBI Specimen \texttt{Q3} (\texttt{Items \#13, 14, 16, \& 35}). Across 1,000 draws each of $H_0$ (\emph{Schriftgrafik} + 6.5\% anchors) and three decipherable English rivals ($V = 300$--$750$, 0--15\% slips), triggering $\ge 3$ thresholds falsifies $H_0$ ($\text{BF} > 1{,}000{:}1$) at 0.00\% false-falsification ($0/1{,}000$) and 91.4\%--99.8\% power ($\text{AUC} \ge 0.985$--$1.000$ even on 2-page \texttt{Q3}; $\delta \ge 0.40$ or $V > 5{,}000$ reduce power). Binomial bounds ($K/(K+C) \in [29\%, 57\%]$, \texttt{\{R, L, B\}} $\in [49\%, 63\%]$, pre-C \texttt{n} $\in [81\%, 96\%]$) test author-system continuity.
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered 4-trigger falsification rule for unreleased 4-page FBI Specimen \texttt{Q3} ($n = 200$ non-code stems).}
+\label{tab:q3}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Pre-Registered Observable} & \textbf{$H_0$ 95\% PI} & \textbf{$H_{1b}$ 95\% PI} & \textbf{ROC-AUC} & \textbf{Trigger} \\
+\midrule
+1. Cross-Doc \texttt{Ov3} ($L \ge 3$) & $0$--$5$ & $10$--$22$ & $1.000$ & $\ge 8$ matches \\
+2. Cum.\ Stem \texttt{TTR} ($N = 292$) & $0.74$--$0.82$ & $0.50$--$0.60$ & $1.000$ & $\le 0.62$ \\
+3. \texttt{Q3} Mean Entropy Shift & $5.05$--$5.51\text{ b}$ & $3.25$--$4.41\text{ b}$ & $1.000$ & $\Delta \le -0.65\text{ b/tok}$ \\
+4. \texttt{M4+} Residual (\texttt{zlib} / \texttt{KT-O1}) & $4.25$--$4.41$ / $3.65$--$3.82$ & $3.65$--$4.13$ / $3.36$--$3.68$ & $1.000$ & $z \le -3.0$ / $-2.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, Limitations, and Forensic Boundaries}
+\label{sec:discussion}
+
+\subsection{Vernacular Literacy Function, \emph{Schriftgrafik} Mechanics, and Behavioral Taxonomy}
+
+Popular commentary often assumes a false binary: if outsiders cannot read a note, it must be either a secret cipher or meaningless scribbling. Combining New Literacy Studies ethnography with cognitive memory science resolves this stranger-decodability fallacy. Adult vernacular-literacy ethnographies \citep{barton1998,fingeret1983,heath1983,street1984,scribner1981,kalman1999} document low-literacy adults keeping private pocket records for organizing and documenting life, often bundled with medical slips under healthcare-literacy stigma \citep{parikh1996,baker1996}. Under Encoding Specificity \citep{tulving1973}, external memory-aid research \citep{intonspeterson1986}, and Vygotskian sign mediation \citep{vygotsky1978}, cues need only reactivate the writer's own memory: in \citet{mantyla1986}, recall of standard English associates dropped by $\sim 35\text{ pp}$ from 90\%--91\% (self-generated) to 55\% (other-generated). Compounded by low-literacy compression and \emph{Schriftgrafik}, boxed anchors (\texttt{ALPNTE}, \texttt{99.84,5 2UNE}, \texttt{nSREONSE}, \texttt{Hm CRE n mRE}, \texttt{1/2}, \texttt{D-W-m/Y}) remain workable personal triggers while locking strangers behind 453--497 bits of ambiguity. \citet{purcellgates1995} likewise documented functionally illiterate adults imitating the visual architecture of ``other people's words'' without mastering phonemic encoding; combined with adult basic-literacy spelling \citep{worthy1996,greenberg1997,beauvois1981}, perseverative motor grooves \citep{sandson1984,sandson1987,buckingham1976,samarin1972}, and outsider \emph{Schriftgrafik} framing \citep{prinzhorn1922}, this accounts for official-looking layouts paired with English-phonotactic neologisms.
+
+While clinical diagnosis is impossible from undated notes, a strictly non-diagnostic textual taxonomy tests compatibility across five documented writing populations (Table~\ref{tab:taxonomy}). Acquired Graphemic Buffer Disorder \citep{caramazza1987} produces length-dependent letter errors contradicting McCormick's exact $0/152$ stamp consistency; ordinary ABE and semi-literate AAVE writers \citep{worthy1996,greenberg1997,greenberg2002,dietrich2001,thompkins2003,tighe2015,vagvolgyi2016} retain $\sim 39\%$--$40\%$ internal vowels without a 41.5\% \texttt{-SE} shell; and acquired agraphia \citep{shallice1981,beauvois1981} or hypergraphia fail to reproduce boxed diary modularity. Conversely, \citet{ferreiro1982}'s ``minimum variety'' constraint in emergent writing \citep{treiman1993,puranik2011}---avoiding identical adjacent letters because doubles look non-wordlike---provides a direct behavioral match for McCormick's $13.2\times$ anti-gemination without OCP-Place \citep{frisch2004}. Cross-corpus calibration reinforces this distinction: coded personal diaries (Pepys, Potter, Rondeau; \citealp{dunin2023}) break past unicity; spoken glossolalia runs in the opposite vowel direction (48\% vowels vs.\ 9.6\%, \citealp{osser1973}; cf.\ \citealp{robson2003}); James Hampton's \emph{St.\ James} \citep{stamp2005} shares outsider notebook framing with an invented alphabet; and Somerton Man shows that writer identification and plaintext recovery are separate problems.
+
+\begin{table}[htbp]
+\centering
+\caption{Non-diagnostic comparative behavioral taxonomy across ten textual and static-2D observables (textual compatibility only, never clinical diagnosis).}
+\label{tab:taxonomy}
+\scriptsize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{McCormick Observable} & \textbf{ABE / Low-Lit.} & \textbf{Emergent / Mock} & \textbf{GBD / Agraphia} & \textbf{Hypergraphia} & \textbf{Vernacular \emph{Schriftgrafik}} \\
+\midrule
+Exact $0/152$ stamp stability & Partial & Partial & Contradicted & Partial & \textbf{Matched} \\
+Vowel drop ($V_{\text{nt}} = 9.6\%$) & Contradicted & Partial & Contradicted & Contradicted & \textbf{Matched} \\
+\texttt{XX} ban, OCP-Place null & Partial & \textbf{Matched} & Contradicted & Contradicted & \textbf{Matched} \\
+$52.2\%$ framing / \texttt{-SE/-E} shell & Contradicted & Partial & Contradicted & Partial & \textbf{Matched} \\
+Right-anchored \texttt{CORE\_6} syntax & Contradicted & Partial & Contradicted & Contradicted & \textbf{Matched} \\
+Cowan $[3\text{..}5]$ clause chunking & Compatible & Compatible & Contradicted & Contradicted & \textbf{Matched} \\
+Local slot copy-mutate engine & Partial & \textbf{Matched} & Contradicted & Partial & \textbf{Matched} \\
+Static-2D TOST stability & Compatible & Compatible & Variable & Variable & \textbf{Matched} \\
+Within-sitting lag priming & Compatible & Compatible & Variable & Compatible & \textbf{Matched} \\
+Boxed diary cue modularity & \textbf{Matched} & Contradicted & Contradicted & Contradicted & \textbf{Matched} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+More broadly, our workflow demonstrates a four-stage protocol for \emph{negative cryptanalysis} on short historical documents: (1) preserve case and layout from primary scans; (2) separate structural framing from open-class stems before measuring entropy, richness, or stylometry; (3) pair cipher sweeps with formal Shannon/Fano and repeat-stability bounds; and (4) pair ANSI/ASB 070-22 boundaries with pre-registered falsification rules for unreleased archives.
+
+\subsection{Limitations, Self-Audited Withdrawals, and Actionable Forensic Pathway}
+
+All 51 audit errata are logged and closed in \texttt{ERRATA\_AND\_AUDIT\_LOG.md} (cross-referenced in Online Supplementary Table~S1): (1) \textbf{external authorship remains Inconclusive} (NIST SD19 and consonant-bigram stylometry support internal unity between \texttt{P1} and \texttt{NOTES}, not authorship by McCormick); (2) \textbf{ANSI/ASB 070-22 photocopy limits} exclude crossing order, static loop direction, retracing timing, stain chemistry, and lower \texttt{P1} length below $y = 888$ (handedness remains indeterminate, weakly consistent with right-handedness); and (3) \textbf{model-conditional caveats} frame the clean-copyist assessment qualitatively, treat the 5-mechanism model and \texttt{M4+} as in-sample checks, and leave \texttt{P1}-vs.-\texttt{NOTES} ordering indeterminate.
+
+Two public-records filings can resolve the remaining open questions (ready-to-file letters in \texttt{FOIA\_FILING\_PACKET\_FBI\_MO.txt}; \citealp{ssa1999}): (1) a federal FOIA request (5~U.S.C.\ \S~552, \url{https://efoia.fbi.gov}, Lab Nos.\ \texttt{011126008 LQ}, \texttt{081215003 PF HB}/\texttt{AAQ}) for RRAU/CRRU case-file copies/scans of returned \texttt{Q2}, QDU digital records, and the 4--5 unreleased \texttt{Q3} documents (Items \#13, 14, 16, \& 35) to run Table~\ref{tab:q3}; and (2) Missouri Court Operating Rule~2 (\texttt{COR 2}, 22nd Judicial Circuit Court) and Missouri Sunshine Law (\texttt{RSMo} \S~217.075.1, MO DOC, excluding medical records) requests for 1992--1994 exemplars of State Inmate \#503506---plus a direct \texttt{RSMo} \S~610.100 request to St.\ Charles County Police (\texttt{101 Sheriff Dierker Court}) for Case 99-4337 pocket inventory and returned physical \texttt{Q2}---to test external attribution under NIST SD19 parity.
+
+\section{Data, Code, and Supplementary Material Availability}
+\label{sec:availability}
+
+All public-domain scans, datasets, errata logs, plates, and offline scripts are archived in the replication bundle (full SHA-256 digests in \texttt{r27\_submission\_and\_replication\_guide.md}):
+\begin{itemize}
+\item \textbf{Canonical Dataset and Reproducer:} \texttt{mccormick\_canonical\_tokens.tsv} (20,411~B, SHA-256 \texttt{13e64e7c60da4e833085d7e416e4c09aee59325f26248de8ea0cd8efdf39bb1f}), offline 64-suite \texttt{reproduce\_all\_findings.py} (v4.5; 57 \texttt{--no-image}; \texttt{EXIT 0}), zero-CDN \texttt{mccormick\_explorer.html}, and \texttt{ricky\_mccormick\_references.bib} (76 pure-ASCII entries).
+\item \textbf{Supplementary Crosswalk and Governance:} Online Supplementary Table~S1 (\texttt{SUPPLEMENT\_TABLE\_S1\_CROSSWALK.md}), \texttt{ERRATA\_AND\_AUDIT\_LOG.md} (51/51 closed), and \texttt{FIGURE\_TO\_SUITE\_MANIFEST.md}; copyrighted broadcast stills (\texttt{alt\_scans\_press/}) are excluded from CC-BY-4.0 redistribution and cited by Internet Archive URL only.
+\item \textbf{Main and Supplementary Plates (\texttt{figures/}, 300~DPI PNG, CC-BY-4.0):} Seven non-overlapping plates appear in the main text (Figures~\ref{fig:phys}--\ref{fig:r50}: \texttt{fig3, fig5, fig1, fig13, fig14, fig8, fig15}). Eight companion plates are archived as Online Supplementary Figures~S1--S8: S1 (\texttt{fig2}), S2 (\texttt{fig4}), S3 (\texttt{fig6}), S4 (\texttt{fig7}), S5 (\texttt{fig9}), S6 (\texttt{fig10}), S7 (\texttt{fig11}), and S8 (\texttt{fig12}).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{ricky_mccormick_references}
+
+\end{document}
