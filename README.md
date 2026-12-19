@@ -2,7 +2,21 @@
 
 Forensic, statistical, paleographic, and psycholinguistic investigation of the two handwritten pages recovered from Ricky McCormick's pockets in St. Charles County, Missouri on June 30, 1999 and released publicly by the FBI in March 2011.
 
-This repository contains the complete working archive across 58 research rounds (`H01-H185`), all 52 closed errata (`E01-E52`), the canonical diplomatic transcription (`187` unified tokens / `191` sub-tokens), a 71-suite offline replication script, 16 publication-resolution `CC-BY-4.0` plates, an offline HTML5 explorer, journal manuscript drafts, and ready-to-file FOIA / Missouri Sunshine requests.
+This repository holds the full working archive across 58 research rounds (`H01-H185`), all 52 closed errata (`E01-E52`), the canonical diplomatic transcription (`187` unified tokens / `191` sub-tokens), a 71-suite offline replication script, 16 `300 DPI` `CC-BY-4.0` plates, an offline HTML5 explorer, journal manuscript drafts, and FOIA / Missouri Sunshine filing templates.
+
+## Repository Layout
+
+| Path | Contents |
+| :--- | :--- |
+| [reproduce_all_findings.py](reproduce_all_findings.py) | 1-command offline reproducibility script (`71` live suites / `64` `--no-image`) |
+| [docs/](docs/) | Executive briefing, 31-line plain-English reader, monograph, FAQ, errata ledger, and `H01-H180` master dossier |
+| [data/](data/) | Canonical token dataset (`mccormick_canonical_tokens.tsv`), full suite output (`reproduce_output.txt`), and public-domain FBI scans (`data/alt_scans/`) |
+| [figures/](figures/) | 16 visually verified `300 DPI` `CC-BY-4.0` plates (`fig1` through `fig16`) |
+| [explorer/](explorer/) | Zero-CDN offline HTML5 inspector ([explorer/mccormick_explorer.html](explorer/mccormick_explorer.html)) |
+| [paper/](paper/) | Clean *Cryptologia* submission draft, comprehensive *Cryptologia* and *HistoCrypt* drafts, and 76-entry `.bib` |
+| [foia/](foia/) | FBI FOIA and Missouri Sunshine filing packet, archival roadmap, cover letters, and Zenodo/OSF packaging guides |
+| [reports/rounds/](reports/rounds/) | Complete round-by-round research reports (`R1-R58`, including `H181-H185`) |
+| [reports/verifications/](reports/verifications/) | Independent audit logs for each verified round (`verification_r*.md`) |
 
 ## Summary of Findings
 
@@ -19,51 +33,51 @@ After testing classical and modern ciphers, commercial shorthands, 24 languages,
 
 | File | Description |
 | :--- | :--- |
-| [EXECUTIVE_ONE_PAGER.md](EXECUTIVE_ONE_PAGER.md) | 2-minute summary of the verdict and evidence |
-| [COMPLETE_TRANSLATION_READER.md](COMPLETE_TRANSLATION_READER.md) | Line-by-line diplomatic transcription and plain-English diary walkthrough (`L01-L31`) |
-| [INDEX_START_HERE.md](INDEX_START_HERE.md) | Full navigation index across all reports, plates, and verification logs |
-| [FINAL_MORNING_REPORT.md](FINAL_MORNING_REPORT.md) | Detailed narrative report covering the top 90 findings |
-| [r56_master_dossier_h180.md](r56_master_dossier_h180.md) | Complete `H01-H180` hypothesis ledger (`160` substantive tests + `20` artifact/QA milestones) |
-| [mccormick_explorer.html](mccormick_explorer.html) | Offline, zero-CDN HTML5 inspector (`180` hypotheses, `187` tokens, `16` plates) |
-| [PAPER_DRAFT_CRYPTOLOGIA_CLEAN_SUBMISSION.tex](PAPER_DRAFT_CRYPTOLOGIA_CLEAN_SUBMISSION.tex) | Clean 7,307-word *Cryptologia* submission manuscript (`7` main + `S1-S9` figures) |
-| [PAPER_DRAFT_HISTOCRYPT.tex](PAPER_DRAFT_HISTOCRYPT.tex) | Compilable *HistoCrypt* manuscript draft (`8` figures) |
-| [ricky_mccormick_references.bib](ricky_mccormick_references.bib) | 76-entry pure-ASCII verified BibTeX bibliography |
-| [mccormick_canonical_tokens.tsv](mccormick_canonical_tokens.tsv) | Canonical 21-column dataset (`191` sub-tokens / `187` unified tokens) |
-| [ERRATA_AND_AUDIT_LOG.md](ERRATA_AND_AUDIT_LOG.md) | Transparent audit ledger of all 52 logged and closed errata (`E01-E52`) |
-| [FOIA_FILING_PACKET_FBI_MO.txt](FOIA_FILING_PACKET_FBI_MO.txt) | Counsel-audited FBI FOIA and Missouri Sunshine filing templates |
+| [docs/EXECUTIVE_ONE_PAGER.md](docs/EXECUTIVE_ONE_PAGER.md) | 2-minute summary of the verdict and evidence |
+| [docs/COMPLETE_TRANSLATION_READER.md](docs/COMPLETE_TRANSLATION_READER.md) | Line-by-line diplomatic transcription and plain-English diary walkthrough (`L01-L31`) |
+| [docs/INDEX_START_HERE.md](docs/INDEX_START_HERE.md) | Full navigation index across reports, plates, and verification logs |
+| [docs/FINAL_MORNING_REPORT.md](docs/FINAL_MORNING_REPORT.md) | Detailed narrative report covering the top 90 findings |
+| [docs/r56_master_dossier_h180.md](docs/r56_master_dossier_h180.md) | Complete `H01-H180` hypothesis ledger (`160` substantive tests + `20` artifact/QA milestones) |
+| [explorer/mccormick_explorer.html](explorer/mccormick_explorer.html) | Offline, zero-CDN HTML5 inspector (`180` hypotheses, `187` tokens, `16` plates) |
+| [paper/PAPER_DRAFT_CRYPTOLOGIA_CLEAN_SUBMISSION.tex](paper/PAPER_DRAFT_CRYPTOLOGIA_CLEAN_SUBMISSION.tex) | Clean 7,307-word *Cryptologia* submission manuscript (`7` main + `S1-S9` figures) |
+| [paper/PAPER_DRAFT_HISTOCRYPT.tex](paper/PAPER_DRAFT_HISTOCRYPT.tex) | Compilable *HistoCrypt* manuscript draft (`8` figures) |
+| [paper/ricky_mccormick_references.bib](paper/ricky_mccormick_references.bib) | 76-entry pure-ASCII verified BibTeX bibliography |
+| [data/mccormick_canonical_tokens.tsv](data/mccormick_canonical_tokens.tsv) | Canonical 21-column dataset (`191` sub-tokens / `187` unified tokens) |
+| [docs/ERRATA_AND_AUDIT_LOG.md](docs/ERRATA_AND_AUDIT_LOG.md) | Transparent audit ledger of all 52 logged and closed errata (`E01-E52`) |
+| [foia/FOIA_FILING_PACKET_FBI_MO.txt](foia/FOIA_FILING_PACKET_FBI_MO.txt) | Counsel-audited FBI FOIA and Missouri Sunshine filing templates |
 
 Latest Round 57-58 reports (`H181-H185`):
-- [r57_viterbi_bigram_decipherment_limits.md](r57_viterbi_bigram_decipherment_limits.md) (joint Viterbi bigram-LM decipherment collapse, verified in [verification_r57.md](verification_r57.md))
-- [r57_paratextual_anomalies_and_p1_header.md](r57_paratextual_anomalies_and_p1_header.md) (static-2D audit of circled `(P1)`, printed `NOTES`, `L01 -m-`, `L02` scribble, and `((ACSm)))`)
-- [r57_spelling_feature_rubric_abe_benchmark.md](r57_spelling_feature_rubric_abe_benchmark.md) (7-feature spelling benchmark against 15 historical FSSP writers and Grade 1-3 ABE literature)
-- [r58_line_syntax_and_enclosure_grammar.md](r58_line_syntax_and_enclosure_grammar.md) (line-slot record template and 7-compartment PERMANOVA note-card taxonomy)
-- [r58_glyph_slant_and_baseline_curvature.md](r58_glyph_slant_and_baseline_curvature.md) (vertical stem slant vs. `Sit 2` paper-rotation test and ruled vs. unruled baseline curvature)
+- [reports/rounds/r57_viterbi_bigram_decipherment_limits.md](reports/rounds/r57_viterbi_bigram_decipherment_limits.md) (joint Viterbi bigram-LM decipherment collapse, verified in [reports/verifications/verification_r57.md](reports/verifications/verification_r57.md))
+- [reports/rounds/r57_paratextual_anomalies_and_p1_header.md](reports/rounds/r57_paratextual_anomalies_and_p1_header.md) (static-2D audit of circled `(P1)`, printed `NOTES`, `L01 -m-`, `L02` scribble, and `((ACSm)))`)
+- [reports/rounds/r57_spelling_feature_rubric_abe_benchmark.md](reports/rounds/r57_spelling_feature_rubric_abe_benchmark.md) (7-feature spelling benchmark against 15 historical FSSP writers and Grade 1-3 ABE literature)
+- [reports/rounds/r58_line_syntax_and_enclosure_grammar.md](reports/rounds/r58_line_syntax_and_enclosure_grammar.md) (line-slot record template and 7-compartment PERMANOVA note-card taxonomy)
+- [reports/rounds/r58_glyph_slant_and_baseline_curvature.md](reports/rounds/r58_glyph_slant_and_baseline_curvature.md) (vertical stem slant vs. `Sit 2` paper-rotation test and ruled vs. unruled baseline curvature)
 
 ## Reproduce Everything Offline
 
 Requires Python 3 with `numpy`, `scipy`, and `Pillow` (plus optional system English wordlists for lexical-collision suites):
 
 ```sh
-# Full 71-suite offline run (uses public-domain FBI scans in alt_scans/)
+# Full 71-suite offline run (uses public-domain FBI scans in data/alt_scans/)
 python3 reproduce_all_findings.py
 
 # Text and statistical suites only (64 suites, skips raw image checks)
 python3 reproduce_all_findings.py --no-image
 ```
 
-All 16 high-resolution (`300 DPI`) plates live in `figures/` (`fig1.png` through `fig16_burstiness_stylometry_numerals_chao1_network.png`) and are mapped to their exact test suites in [FIGURE_TO_SUITE_MANIFEST.md](FIGURE_TO_SUITE_MANIFEST.md).
+All 16 high-resolution (`300 DPI`) plates live in [figures/](figures/) (`fig1` through `fig16`) and are mapped to their exact test suites in [docs/FIGURE_TO_SUITE_MANIFEST.md](docs/FIGURE_TO_SUITE_MANIFEST.md).
 
 ## Licensing and Excluded Media
 
-- **Code** (`reproduce_all_findings.py`, `mccormick_explorer.html`): MIT License.
-- **Research reports, datasets, manuscripts, and plates (`figures/`):** CC BY 4.0.
-- **Public-domain FBI scans (`alt_scans/`):** U.S. federal government works in the public domain under `17 U.S.C. 105(a)`.
+- **Code** (`reproduce_all_findings.py`, `explorer/mccormick_explorer.html`): MIT License.
+- **Research reports, datasets, manuscripts, and plates (`docs/`, `data/*.tsv`, `paper/`, `figures/`, `reports/`):** CC BY 4.0.
+- **Public-domain FBI scans (`data/alt_scans/`):** U.S. federal government works in the public domain under `17 U.S.C. 105(a)`.
 - **Excluded third-party press frames:** Eight CNN and Fox 5 broadcast screenshots referenced in local provenance logs as `alt_scans_press/` are excluded from this repository to respect third-party copyright.
 
 <details>
 <summary>Citation and sources</summary>
 
-If you use or write about this work, please credit Cinna Davis and cite [itsdavis.com](https://itsdavis.com/) along with this repository (`https://github.com/1337isnot1337/ricky-mccormick-notes`). For a specific statistical result, transcription claim, or figure, please cite the exact hypothesis report, reproducibility suite, or dataset file you used (see [CITATION.cff](CITATION.cff) and [SUPPLEMENT_TABLE_S1_CROSSWALK.md](SUPPLEMENT_TABLE_S1_CROSSWALK.md)).
+If you use or write about this work, please credit Cinna Davis and cite [itsdavis.com](https://itsdavis.com/) along with this repository (`https://github.com/1337isnot1337/ricky-mccormick-notes`). For a specific statistical result, transcription claim, or figure, please cite the exact hypothesis report, reproducibility suite, or dataset file you used (see [CITATION.cff](CITATION.cff) and [docs/SUPPLEMENT_TABLE_S1_CROSSWALK.md](docs/SUPPLEMENT_TABLE_S1_CROSSWALK.md)).
 
 If author profiles help readers, you are welcome to link to Cinna Davis on [GitHub](https://github.com/1337isnot1337) and [X (Twitter)](https://x.com/1337isnot1337).
 

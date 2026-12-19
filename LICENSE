@@ -1,6 +1,6 @@
 Multi-License Notice for ricky-mccormick-notes
 
-1. Source Code (reproduce_all_findings.py, mccormick_explorer.html, scripts)
+1. Source Code (reproduce_all_findings.py, explorer/mccormick_explorer.html)
    Licensed under the MIT License:
 
    Copyright (c) 2026 Cinna Davis
@@ -23,12 +23,12 @@ Multi-License Notice for ricky-mccormick-notes
    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
    SOFTWARE.
 
-2. Research Reports, Manuscripts, Datasets, and Figures (figures/fig1-fig16.png,
-   mccormick_canonical_tokens.tsv, *.md, *.tex, *.bib)
+2. Research Reports, Manuscripts, Datasets, and Figures
+   (docs/, paper/, foia/, reports/, figures/, data/mccormick_canonical_tokens.tsv)
    Licensed under the Creative Commons Attribution 4.0 International License
    (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
-3. U.S. Federal Government Source Materials (alt_scans/)
+3. U.S. Federal Government Source Materials (data/alt_scans/)
    The March 2011 Federal Bureau of Investigation (FBI) note scans and FBI Vault
-   release files in alt_scans/ are works of the U.S. federal government in the
-   public domain under 17 U.S.C. 105(a).
+   release files in data/alt_scans/ are works of the U.S. federal government in
+   the public domain under 17 U.S.C. 105(a).

@@ -354,7 +354,7 @@ SUITE 39: H115 REPEAT-SPELLING STABILITY VS. Ov3=0/48-50 CONTRADICTION
 SUITE 40: H98 OOV COMPOUND-SPLITTING NULL & H117 EXPLORER INTEGRITY AUDIT
 ==============================================================================
   H98 Tier-3B OOV Monsters (n=6: nTOSNENTXSE, vRGLSnE, NOPFSE, mUNSAISTEN, nTSRCROnE, mUNDDLSE): 1-word lex hits=0/6 | strict C>=3+C>=3 common_3k 2-word splits=0/6 (0/6 NULL!)
-  H117 Offline HTML5 Explorer: 371,012 B | sha256=28ba655e62758646... | lines=31, tokens=187, hyps=180, lenses=5x31, figs=16/16, CDN_refs=0 (PASS!)
+  H117 Offline HTML5 Explorer: 371,165 B | sha256=83be88109b8c1478... | lines=31, tokens=187, hyps=180, lenses=5x31, figs=16/16, CDN_refs=0 (PASS!)
 
 ==============================================================================
 SUITE 41: H118 GRAND UNIFIED 6-THEORY BAYESIAN & SELLKE-BAYARRI-BERGER (E36) AUDIT
@@ -566,5 +566,5 @@ SUITE 71: H177 187x187 SIMILARITY NETWORK, LOUVAIN & 7TH-STAMP CLOSURE
   H177 7th-Stamp Closure: cross-page freq>=3 exact raw=0, L>=3 stems=0 | max L>=3 xpage ed<=1 ball=4 across 67 stems (0/67 BH-FDR -> CORE_6 COMPLETE!)
 
 ==============================================================================
-ALL 71 SUITES (H01-H180, INCL. Q=6.67 FBI SCANS) COMPLETED CLEANLY IN 46.94s (EXIT 0)
+ALL 71 SUITES (H01-H180, INCL. Q=6.67 FBI SCANS) COMPLETED CLEANLY IN 36.28s (EXIT 0)
 ==============================================================================

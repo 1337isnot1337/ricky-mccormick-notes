@@ -2,10 +2,10 @@ ricky-mccormick-notes
 Copyright (c) 2026 Cinna Davis (https://itsdavis.com/)
 
 Source Materials and Exclusions:
-- alt_scans/ contains public-domain March 2011 Federal Bureau of Investigation (FBI)
-  scans and FBI Vault FOIA Part 01 PDF (17 U.S.C. 105(a)).
-- figures/fig1.png through figures/fig16_burstiness_stylometry_numerals_chao1_network.png
-  are CC-BY-4.0 original plates combining public-domain FBI crops and matplotlib graphics.
+- data/alt_scans/ contains public-domain March 2011 Federal Bureau of Investigation
+  (FBI) scans and FBI Vault FOIA Part 01 PDF (17 U.S.C. 105(a)).
+- figures/fig1 through figures/fig16 are CC-BY-4.0 original plates combining
+  public-domain FBI crops and matplotlib graphics.
 - Third-party broadcast news frames (CNN / Fox 5, referenced in local provenance logs
   as alt_scans_press/) are intentionally excluded from this public repository to respect
   third-party copyright.

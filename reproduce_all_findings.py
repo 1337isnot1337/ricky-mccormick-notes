@@ -37,10 +37,10 @@ COMMON_3K_PATH = "/usr/share/calibre/common-english-words.txt"
 EN_US_DIC_PATH = "/usr/share/calibre/dictionaries/en-US/en-US.dic"
 
 P1_SCAN_CANDIDATES = [
-    os.path.join(SWARM_DIR, "alt_scans/fbi_2011_raw_p1_1225x1584.jpg"),
+    os.path.join(SWARM_DIR, "data", "alt_scans", "fbi_2011_raw_p1_1225x1584.jpg"),
 ]
 NOTES_SCAN_CANDIDATES = [
-    os.path.join(SWARM_DIR, "alt_scans/fbi_2011_raw_notes_1224x1584.jpg"),
+    os.path.join(SWARM_DIR, "data", "alt_scans", "fbi_2011_raw_notes_1224x1584.jpg"),
 ]
 
 def resolve_scan(candidates):
@@ -2998,7 +2998,7 @@ def suite_33():
     import csv
     import hashlib
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "rb") as f:
         sha = hashlib.sha256(f.read()).hexdigest()
     with open(tsv_path, "r", encoding="utf-8") as f:
@@ -3102,7 +3102,7 @@ def suite_34(common_3k):
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -3269,7 +3269,7 @@ def suite_35():
           f"I L04-05 3/3 vs 0/4 (raw p={p_i_burst:.4f}, Bonf x23={min(1.0, p_i_burst*23):.3f} NS)")
 
     # H108 Live Shuffle-Subtracted & Word-Order-Shuffled MI Decay I(d) (d=1..20)
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -3394,7 +3394,7 @@ def suite_36():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -3518,7 +3518,7 @@ def suite_37():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -3556,7 +3556,7 @@ def suite_38():
     from scipy.sparse import csr_matrix
     from scipy.sparse.csgraph import connected_components
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -3678,7 +3678,7 @@ def suite_39():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -3739,7 +3739,7 @@ def suite_40(common_3k, en_us):
     import hashlib
     import json
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -3761,7 +3761,7 @@ def suite_40(common_3k, en_us):
           f"1-word lex hits={exact_1w}/{len(oov_rows)} | strict C>=3+C>=3 common_3k 2-word splits={exact_2w_c3}/{len(oov_rows)} (0/6 NULL!)")
 
     # H117: Offline zero-CDN HTML5 Explorer integrity audit
-    html_path = os.path.join(SWARM_DIR, "mccormick_explorer.html")
+    html_path = os.path.join(SWARM_DIR, "explorer", "mccormick_explorer.html")
     raw_bytes = open(html_path, "rb").read()
     raw_txt = raw_bytes.decode("utf-8")
     sha = hashlib.sha256(raw_bytes).hexdigest()
@@ -3858,7 +3858,7 @@ def suite_42():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     low_cnt = Counter(ch for r in rows for ch in r["alpha_only"] if ch.islower())
@@ -4123,7 +4123,7 @@ def suite_44():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4203,7 +4203,7 @@ def suite_45():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4243,7 +4243,7 @@ def suite_46():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4345,7 +4345,7 @@ def suite_47():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4546,7 +4546,7 @@ def suite_48():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4610,7 +4610,7 @@ def suite_49():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4798,7 +4798,7 @@ def suite_50():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4835,7 +4835,7 @@ def suite_51():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -4952,7 +4952,7 @@ def suite_52():
     import csv
     from itertools import combinations
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -5140,7 +5140,7 @@ def suite_54():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -5218,7 +5218,7 @@ def suite_55():
     import csv
     from itertools import combinations
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -5331,7 +5331,7 @@ def suite_56():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -5411,7 +5411,7 @@ def suite_57():
     print("=" * 78)
     import csv
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -5492,7 +5492,7 @@ def suite_58():
     import csv
     from itertools import combinations
 
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
 
@@ -5576,7 +5576,7 @@ def suite_58():
 # ---------------------------------------------------------------------------
 def _load_tsv_unified_and_tiers():
     import csv
-    tsv_path = os.path.join(SWARM_DIR, "mccormick_canonical_tokens.tsv")
+    tsv_path = os.path.join(SWARM_DIR, "data", "mccormick_canonical_tokens.tsv")
     with open(tsv_path, "r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     by_u, order = {}, []
@@ -5588,7 +5588,7 @@ def _load_tsv_unified_and_tiers():
         else:
             by_u[u].append(r)
     tier_map = {}
-    r40_path = os.path.join(SWARM_DIR, "r40_187_token_epistemic_classification.md")
+    r40_path = os.path.join(SWARM_DIR, "reports", "rounds", "r40_187_token_epistemic_classification.md")
     if os.path.exists(r40_path):
         txt = open(r40_path, "r", encoding="utf-8").read()
         for uid, tnum in re.findall(r"^\|\s*`(U\d{3})`[^|]*\|[^|]*\|[^|]*\|\s*\*\*`Tier\s*([1-5])`\*\*", txt, re.M):
@@ -6282,7 +6282,7 @@ def suite_69(common_3k, en_us):
     c31_3 = math.comb(31, 3)
 
     # Exact E35 collision entropy on L09-L11 6 open stems from r40 table
-    r40_path = os.path.join(SWARM_DIR, "r40_187_token_epistemic_classification.md")
+    r40_path = os.path.join(SWARM_DIR, "reports", "rounds", "r40_187_token_epistemic_classification.md")
     r40_txt = open(r40_path, "r", encoding="utf-8").read()
     h3_map = {}
     for m in re.finditer(r"^\|\s*`(U\d{3})`[^|]*\|[^|]*\|[^|]*\|[^|]*\|\s*`\d+`\s*\(`([0-9.\-]+)`\)\s*\|\s*`\d+`\s*\(`([0-9.\-]+)`\)", r40_txt, re.M):
